@@ -1,0 +1,2023 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ARTESA_NIA | CATÁLOGO DE CALCOMANÍAS</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #ffffff;
+      --soft: #f7f7f7;
+      --border: #e5e5e5;
+      --text: #111111;
+      --muted: #666666;
+      --accent: #d90429;
+      --accent-hover: #b80322;
+      --black: #111111;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.4;
+      padding-bottom: 92px;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .top-banner {
+      background: var(--black);
+      color: #ffffff;
+      text-align: center;
+      padding: 10px 14px;
+      font-size: 12px;
+      font-weight: 600;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .top-banner button {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      text-transform: uppercase;
+    }
+    .admin-bar {
+      display: none;
+      background: #fff0f2;
+      border-bottom: 1px solid #ffd6dc;
+      padding: 10px 16px;
+    }
+    .admin-bar.active { display: block; }
+    .admin-bar-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--accent);
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255,255,255,0.97);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+    }
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 21px;
+      font-weight: 900;
+      letter-spacing: 0.8px;
+      min-height: 40px;
+    }
+    .brand span { color: var(--accent); }
+    .brand-logo-img {
+      height: 42px;
+      max-width: 190px;
+      width: auto;
+      object-fit: contain;
+      display: none;
+      border-radius: 6px;
+    }
+    .brand-logo-img.active { display: block; }
+    .header-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      padding: 8px 13px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 12px;
+      cursor: pointer;
+      text-transform: uppercase;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .btn:hover { background: var(--soft); }
+    .btn-primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-dark { background: var(--black); color: #fff; border-color: var(--black); }
+    .btn-danger { background: #fff; color: var(--accent); border-color: var(--accent); }
+    .badge-dist {
+      background: #fff0f2;
+      color: var(--accent);
+      border: 1px solid #ffd6dc;
+      padding: 6px 10px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 800;
+      max-width: 100%;
+    }
+    .container { max-width: 1200px; margin: 16px auto 24px; padding: 0 14px; }
+    .filters {
+      position: sticky;
+      top: 66px;
+      z-index: 40;
+      background: rgba(255,255,255,0.97);
+      backdrop-filter: blur(8px);
+      padding: 10px 0 12px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .filters-top {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+      align-items: center;
+    }
+    .search-input {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      font-size: 14px;
+      text-transform: uppercase;
+      outline: none;
+      background: var(--soft);
+    }
+    .sort-select {
+      padding: 11px 12px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      background: #fff;
+      color: var(--text);
+      cursor: pointer;
+      outline: none;
+    }
+    .cat-scroll {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+    .cat-scroll::-webkit-scrollbar { display: none; }
+    .cat-btn {
+      flex: 0 0 auto;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .cat-btn.active { background: var(--black); color: #fff; border-color: var(--black); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(265px, 1fr)); gap: 16px; }
+    @media (max-width: 560px) {
+      .grid { grid-template-columns: 1fr; gap: 14px; }
+      header { padding: 10px 12px; }
+      .brand-logo-img { height: 36px; max-width: 150px; }
+      .filters { top: 60px; }
+      .filters-top { grid-template-columns: 1fr; }
+      .cart-fab { right: 14px; bottom: 14px; padding: 13px 18px; font-size: 14px; }
+    }
+    .card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .card:hover { transform: translateY(-4px); box-shadow: 0 12px 26px rgba(0,0,0,0.08); }
+    .dim-stage { background: #ffffff; padding: 12px 10px 10px 8px; border-bottom: 1px solid var(--border); }
+    .dim-top-row { display: grid; grid-template-columns: 32px 1fr; align-items: stretch; gap: 6px; }
+    .cota-alto {
+      display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+      color: var(--black); font-size: 16px; font-weight: 900; line-height: 1; user-select: none;
+    }
+    .cota-alto .line-v { flex: 1; width: 2px; background: var(--black); min-height: 14px; }
+    .cota-alto .val-v { writing-mode: vertical-rl; transform: rotate(180deg); padding: 4px 0; white-space: nowrap; }
+    .card-img-wrap {
+      width: 100%; aspect-ratio: 1 / 1; background: #ffffff; position: relative;
+      overflow: hidden; border-radius: 10px; border: 1px solid var(--border); cursor: zoom-in;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .card-img-wrap img { width: 100%; height: 100%; object-fit: contain; padding: 8px; mix-blend-mode: multiply; }
+    .new-badge {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 900;
+      padding: 3px 8px;
+      border-radius: 999px;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+    .card-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 11px;
+      font-weight: 900;
+      color: var(--accent);
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+    }
+    .cota-ancho { margin-top: 8px; padding-left: 38px; display: flex; align-items: center; gap: 8px; font-size: 16px; font-weight: 900; }
+    .cota-ancho .line-h { flex: 1; height: 2px; background: var(--black); }
+    .card-body { padding: 13px; display: flex; flex-direction: column; flex: 1; gap: 8px; }
+    .card-title { font-size: 15px; font-weight: 800; text-transform: uppercase; }
+    .stock-pill { display: inline-block; padding: 3px 8px; border-radius: 999px; font-size: 11px; font-weight: 800; background: #e6f7f0; color: #0b6e4a; }
+    .stock-pill.low { background: #fff4e5; color: #9a4a00; }
+    .stock-pill.out { background: #fff0f2; color: var(--accent); }
+    .card-papers { display: flex; flex-direction: column; gap: 6px; padding: 8px; border: 1px solid var(--border); border-radius: 10px; background: #fafafa; }
+    .card-paper-item { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 11px; font-weight: 800; }
+    .card-paper-check { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+    .card-paper-qty { width: 72px; padding: 5px; border: 1px solid var(--border); border-radius: 7px; text-align: center; font-weight: 800; display: none; }
+    .card-paper-qty.active { display: inline-block; }
+    .card-price { font-size: 19px; font-weight: 900; }
+    .card-price small { font-size: 11px; color: var(--accent); font-weight: 700; display: block; }
+    .card-add { width: 100%; padding: 11px; background: var(--black); color: #fff; border: none; border-radius: 10px; font-weight: 800; cursor: pointer; text-transform: uppercase; }
+    .card-add:hover:not(:disabled) { background: var(--accent); }
+    .card-add:disabled { background: #ccc; cursor: not-allowed; }
+    .admin-card-actions { display: none; gap: 6px; margin-top: 4px; }
+    body.admin-mode .admin-card-actions { display: flex; }
+    .admin-card-actions button { flex: 1; padding: 8px; border-radius: 10px; font-weight: 800; font-size: 11px; cursor: pointer; }
+    .card-edit { background: #fff; color: var(--black); border: 1px solid var(--black); }
+    .card-del { background: #fff; color: var(--accent); border: 1px solid var(--accent); }
+    .cart-fab {
+      position: fixed; bottom: 18px; right: 18px; background: var(--accent); color: #fff;
+      border: none; border-radius: 50px; padding: 14px 22px; font-size: 15px; font-weight: 800; cursor: pointer; z-index: 60;
+      box-shadow: 0 10px 24px rgba(217,4,41,0.32);
+    }
+    .modal-overlay {
+      position: fixed; inset: 0; background: rgba(17,17,17,0.65); backdrop-filter: blur(5px);
+      display: none; align-items: center; justify-content: center; padding: 14px; z-index: 100;
+    }
+    .modal-overlay.open { display: flex; }
+    .modal-overlay.top-layer { z-index: 160; }
+    .modal-overlay.system-layer { z-index: 220; }
+    .modal {
+      background: #fff; width: 100%; max-width: 560px; max-height: 92vh; overflow-y: auto;
+      border-radius: 22px; padding: 24px; position: relative;
+      border: 1px solid rgba(17,17,17,0.08);
+      box-shadow: 0 28px 70px rgba(0,0,0,0.28);
+      animation: modalPop 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes modalPop {
+      from { opacity: 0; transform: translateY(12px) scale(0.975); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .modal-close { position: absolute; top: 14px; right: 14px; background: var(--soft); border: none; width: 34px; height: 34px; border-radius: 999px; font-size: 20px; line-height: 1; cursor: pointer; color: var(--text); font-weight: 700; }
+    .modal-close:hover { background: #e8e8e8; }
+    .modal h2 { font-size: 20px; font-weight: 900; margin-bottom: 6px; text-transform: uppercase; padding-right: 38px; }
+    .modal-sub { font-size: 12px; color: var(--muted); font-weight: 600; margin-bottom: 14px; }
+    .delivery-choice-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 12px 0 16px; }
+    .delivery-option {
+      position: relative;
+      border: 2px solid var(--border); border-radius: 16px; padding: 15px 14px; text-align: left;
+      background: #fff; cursor: pointer; transition: all 0.18s ease;
+    }
+    .delivery-option:hover { border-color: #bbb; transform: translateY(-1px); }
+    .delivery-option.active {
+      border-color: var(--accent);
+      background: linear-gradient(180deg, #fff6f7 0%, #ffffff 100%);
+      box-shadow: 0 10px 24px rgba(217,4,41,0.12);
+    }
+    .delivery-option-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+    .delivery-option strong { display: block; font-size: 14px; text-transform: uppercase; }
+    .delivery-tag {
+      font-size: 10px; font-weight: 900; padding: 3px 8px; border-radius: 999px;
+      background: var(--soft); color: var(--text); text-transform: uppercase;
+    }
+    .delivery-option.active .delivery-tag { background: var(--accent); color: #fff; }
+    .delivery-option span.desc { font-size: 11px; color: var(--muted); display: block; }
+    .promo-card {
+      border: 1px solid #ffd6dc;
+      background: linear-gradient(180deg, #fff6f7 0%, #ffffff 100%);
+      border-radius: 16px;
+      padding: 14px;
+      margin: 10px 0 14px;
+    }
+    .promo-metric-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .promo-metric {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+    .promo-metric small { display: block; font-size: 10px; font-weight: 800; color: var(--muted); text-transform: uppercase; }
+    .promo-metric strong { font-size: 15px; font-weight: 900; color: var(--text); }
+    .form-group { margin-bottom: 11px; position: relative; }
+    .form-group label { display: block; font-size: 11px; font-weight: 800; margin-bottom: 4px; text-transform: uppercase; }
+    .form-group input, .form-group select {
+      width: 100%; padding: 11px 13px; border: 1px solid var(--border); border-radius: 12px;
+      font-size: 14px; text-transform: uppercase; outline: none; background: #fff; transition: border-color 0.15s ease;
+    }
+    .no-uppercase input, .no-uppercase select, input.no-uppercase { text-transform: none !important; }
+    .form-group input:focus, .form-group select:focus { border-color: var(--black); }
+    .img-preview-box {
+      display: none; align-items: center; gap: 10px; padding: 8px; border: 1px solid var(--border);
+      border-radius: 10px; background: var(--soft); margin-bottom: 8px;
+    }
+    .img-preview-box.active { display: flex; }
+    .img-preview-box img { width: 58px; height: 58px; object-fit: contain; background: #fff; border-radius: 8px; border: 1px solid var(--border); }
+    .img-meta { font-size: 11px; font-weight: 700; color: var(--muted); line-height: 1.35; }
+    .pwd-wrap { position: relative; display: flex; align-items: center; }
+    .pwd-wrap input { padding-right: 44px; text-transform: none; }
+    .pwd-toggle {
+      position: absolute; right: 8px; background: var(--soft); border: 1px solid var(--border);
+      border-radius: 8px; width: 32px; height: 32px; display: inline-flex; align-items: center;
+      justify-content: center; cursor: pointer; color: var(--text); font-size: 14px;
+    }
+    .autocomplete-box {
+      position: absolute; left: 0; right: 0; top: 100%; z-index: 180;
+      background: #fff; border: 1px solid var(--black); border-radius: 12px;
+      max-height: 190px; overflow-y: auto; display: none; box-shadow: 0 12px 24px rgba(0,0,0,0.16);
+    }
+    .autocomplete-box.open { display: block; }
+    .autocomplete-item {
+      padding: 10px 12px; font-size: 12px; font-weight: 700; cursor: pointer;
+      display: flex; justify-content: space-between; border-bottom: 1px solid var(--soft);
+    }
+    .autocomplete-item:hover { background: var(--soft); }
+    .alert { padding: 10px 12px; border-radius: 12px; font-size: 12px; font-weight: 700; margin-bottom: 10px; }
+    .alert-warning { background: #fff4e5; color: #9a4a00; border: 1px solid #ffd8a8; }
+    .alert-success { background: #e6f7f0; color: #0b6e4a; border: 1px solid #b2e8d4; }
+    .alert-info { background: #f3f3f3; color: #111; border: 1px solid #ddd; }
+    .cart-item { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--border); gap: 8px; }
+    .qty-ctrl { display: flex; align-items: center; gap: 5px; }
+    .qty-ctrl button { width: 28px; height: 28px; border-radius: 7px; border: 1px solid var(--border); background: #fff; font-weight: 800; cursor: pointer; }
+    .qty-input {
+      width: 62px; height: 28px; border-radius: 7px; border: 1px solid var(--black);
+      text-align: center; font-weight: 900; font-size: 13px; background: #fff;
+    }
+    .qty-ctrl .btn-rm { border-color: #ffd6dc; color: var(--accent); background: #fff5f6; }
+    .summary-row { display: flex; justify-content: space-between; font-size: 13px; margin: 6px 0; }
+    .summary-total { font-size: 18px; font-weight: 900; border-top: 2px solid var(--black); padding-top: 9px; margin-top: 8px; }
+    .check-group { display: flex; gap: 8px; flex-wrap: wrap; }
+    .check-pill { display: inline-flex; align-items: center; gap: 6px; padding: 8px 12px; border: 1px solid var(--border); border-radius: 10px; font-size: 12px; font-weight: 800; cursor: pointer; }
+    .paper-stock-list { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
+    .paper-stock-row { display: none; align-items: center; justify-content: space-between; padding: 8px 12px; border: 1px solid var(--border); border-radius: 10px; background: var(--soft); }
+    .paper-stock-row.active { display: flex; }
+    .paper-stock-row input { width: 100px; padding: 6px; text-align: center; font-weight: 800; background: #fff; }
+    .anul-item, .dist-row, .fac-row {
+      display: flex; justify-content: space-between; align-items: flex-start;
+      gap: 10px; padding: 11px 0; border-bottom: 1px solid var(--border); font-size: 12px;
+    }
+    .dist-actions { display: flex; gap: 6px; flex-shrink: 0; flex-wrap: wrap; }
+    .lightbox-img { width: 100%; max-height: 68vh; object-fit: contain; mix-blend-mode: multiply; border-radius: 12px; }
+  </style>
+</head>
+<body>
+  <div class="top-banner" id="topBanner">
+    <span>🚚 DISTRIBUIDORES: PRECIOS MAYORISTAS (DESDE $ 50.000 1.ª COMPRA / $ 20.000 RECOMPRA)</span>
+    <button onclick="openModal('modalDist')">REGISTRARME / INICIAR SESIÓN</button>
+  </div>
+
+  <div class="admin-bar" id="adminBar">
+    <div class="admin-bar-inner">
+      <span>🔐 MODO ADMIN ACTIVO (ALT + A)</span>
+      <div style="display:flex; gap:6px; flex-wrap:wrap;">
+        <button class="btn btn-primary" onclick="openAgregarCalcomania()">+ AGREGAR</button>
+        <button class="btn" onclick="openModalLogoAdmin()">LOGO</button>
+        <button class="btn btn-primary" onclick="openModalFacturas()">FACTURAS</button>
+        <button class="btn btn-dark" onclick="openModalDistribuidoresAdmin()">DISTRIBUIDORES</button>
+        <button class="btn" onclick="openModalAnulados()">ANULADOS</button>
+        <button class="btn" onclick="cerrarSesionAdmin()">SALIR</button>
+      </div>
+    </div>
+  </div>
+
+  <header>
+    <div class="header-inner">
+      <div class="brand" id="brandBox">
+        <img id="brandLogoImg" class="brand-logo-img" src="" alt="ARTESA_NIA" onload="syncBrandDisplay(true)" onerror="syncBrandDisplay(false)" />
+        <span id="brandText">ARTESA<span>_NIA</span></span>
+      </div>
+      <div class="header-actions" id="headerActions">
+        <button class="btn" onclick="openModal('modalDist')">DISTRIBUIDOR</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <div id="syncAlert" class="alert alert-warning" style="display:none;"></div>
+    <div id="editCartBanner" class="alert alert-info" style="display:none;">
+      ✏️ MODO MODIFICACIÓN ACTIVO: agrega más calcomanías o ajusta cantidades. Al abrir el carrito te pedirá confirmar si necesitas envío o recojo.
+      <button class="btn btn-dark" style="margin-left:8px; padding:4px 10px;" onclick="openCart()">VOLVER AL CARRITO</button>
+    </div>
+    <div class="filters">
+      <div class="filters-top">
+        <input type="text" id="searchInput" class="search-input" placeholder="BUSCAR CALCOMANÍA O CÓDIGO..." oninput="renderProductos()" />
+        <select id="sortSelect" class="sort-select" onchange="renderProductos()">
+          <option value="RECIENTES" selected>ORDEN: ÚLTIMO MONTADO</option>
+          <option value="NOMBRE">ORDEN: A–Z</option>
+          <option value="PRECIO_ASC">PRECIO: MENOR A MAYOR</option>
+          <option value="PRECIO_DESC">PRECIO: MAYOR A MENOR</option>
+        </select>
+      </div>
+      <div class="cat-scroll" id="catButtons"></div>
+    </div>
+    <div class="grid" id="productGrid"></div>
+  </div>
+
+  <button class="cart-fab" onclick="openCart()">🛒 CARRITO (<span id="cartCount">0</span>)</button>
+
+  <div class="modal-overlay" id="modalLogoAdmin" onclick="if(event.target===this)closeModal('modalLogoAdmin')">
+    <div class="modal" style="max-width:440px;">
+      <button class="modal-close" onclick="closeModal('modalLogoAdmin')">&times;</button>
+      <h2>LOGO DEL CATÁLOGO</h2>
+      <p class="modal-sub">Se sube a Google Drive desde el admin y aparece en el recuadro superior izquierdo.</p>
+      <form onsubmit="handleGuardarLogoAdmin(event)">
+        <div class="form-group">
+          <label>SUBIR LOGO (JPG / PNG)</label>
+          <div class="img-preview-box" id="logoPreviewBox">
+            <img id="logoPreviewImg" src="" alt="Vista previa logo" />
+            <div class="img-meta" id="logoPreviewMeta">SIN LOGO</div>
+          </div>
+          <input type="file" id="logoFile" accept="image/*" onchange="handleLogoFileChange()" />
+        </div>
+        <div class="form-group">
+          <label>O URL DIRECTA / DRIVE</label>
+          <input type="text" id="logoUrlInput" class="no-uppercase" oninput="syncLogoPreviewFromUrl()" />
+        </div>
+        <div id="logoAdminMsg"></div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="submit" id="btnGuardarLogo" class="btn btn-primary" style="flex:2; padding:12px;">GUARDAR EN DRIVE</button>
+          <button type="button" class="btn btn-danger" style="flex:1; padding:12px;" onclick="quitarLogoAdmin()">QUITAR</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="modalFacturas" onclick="if(event.target===this)closeModal('modalFacturas')">
+    <div class="modal" style="max-width:640px;">
+      <button class="modal-close" onclick="closeModal('modalFacturas')">&times;</button>
+      <h2>FACTURAS • COBRAR Y DESCONTAR</h2>
+      <div style="display:flex; gap:8px; margin-bottom:10px; flex-wrap:wrap;">
+        <input type="text" id="inputCodigoFactura" placeholder="ESCRIBE CÓDIGO (EJ: FAC-261224-4821)..." style="flex:1; min-width:200px; padding:10px 12px; border:1px solid var(--border); border-radius:10px; text-transform:uppercase;" />
+        <button class="btn btn-primary" onclick="confirmarFacturaAdmin()">COBRAR Y DESCONTAR</button>
+      </div>
+      <div id="facturasMsg"></div>
+      <div id="listaFacturas"><p style="color:#666;">CARGANDO...</p></div>
+    </div>
+  </div>
+
+  <div class="modal-overlay system-layer" id="modalAviso" onclick="if(event.target===this)cerrarAviso()">
+    <div class="modal" style="max-width:400px;">
+      <button class="modal-close" onclick="cerrarAviso()">&times;</button>
+      <h2 id="avisoTitulo">AVISO</h2>
+      <div id="avisoCuerpo" class="alert alert-info" style="margin-bottom:14px;"></div>
+      <button type="button" class="btn btn-dark" style="width:100%; padding:12px;" onclick="cerrarAviso()">ENTENDIDO</button>
+    </div>
+  </div>
+
+  <div class="modal-overlay system-layer" id="modalConfirmar" onclick="if(event.target===this)resolverConfirmar(false)">
+    <div class="modal" style="max-width:400px;">
+      <button class="modal-close" onclick="resolverConfirmar(false)">&times;</button>
+      <h2>CONFIRMAR ACCIÓN</h2>
+      <p id="confirmarTexto" style="font-size:13px; font-weight:700; color:var(--text); margin-bottom:16px;"></p>
+      <div style="display:flex; gap:8px;">
+        <button type="button" class="btn" style="flex:1; padding:12px;" onclick="resolverConfirmar(false)">CANCELAR</button>
+        <button type="button" class="btn btn-primary" style="flex:1; padding:12px;" onclick="resolverConfirmar(true)">CONFIRMAR</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay top-layer" id="modalPrimerEnvioMinimo" onclick="if(event.target===this)closeModal('modalPrimerEnvioMinimo')">
+    <div class="modal" style="max-width:460px;">
+      <button class="modal-close" onclick="closeModal('modalPrimerEnvioMinimo')">&times;</button>
+      <h2>🎁 1.ER ENVÍO GRATIS: MÍNIMO $ 100.000</h2>
+      <p class="modal-sub">En tu primera compra como distribuidor, el envío gratis aplica desde $ 100.000 (recuerda que el mínimo para precios de distribuidor es $ 50.000).</p>
+      <div class="promo-card">
+        <div class="alert alert-warning" style="margin-bottom:0;">
+          Tu pedido actual no alcanza el mínimo para el envío gratis. Puedes seguir agregando calcomanías o asumir el costo del envío para continuar.
+        </div>
+        <div class="promo-metric-grid">
+          <div class="promo-metric">
+            <small>SUBTOTAL ACTUAL</small>
+            <strong id="promoSubtotal">$ 0</strong>
+          </div>
+          <div class="promo-metric">
+            <small>TE FALTAN</small>
+            <strong id="promoFaltante">$ 100.000</strong>
+          </div>
+          <div class="promo-metric">
+            <small>ZONA DE ENVÍO</small>
+            <strong id="promoZona">—</strong>
+          </div>
+          <div class="promo-metric">
+            <small>COSTO DEL ENVÍO</small>
+            <strong id="promoCostoEnvio">$ 0</strong>
+          </div>
+        </div>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:8px;">
+        <button type="button" class="btn btn-primary" style="width:100%; padding:13px;" onclick="aceptarAsumirEnvioPrimerPedido()">
+          YO ASUMO LO DEL ENVÍO
+        </button>
+        <button type="button" class="btn btn-dark" style="width:100%; padding:12px;" onclick="seguirComprandoParaEnvioGratis()">
+          COMPLETAR $ 100.000 PARA ENVÍO GRATIS
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="modalEntregaGate" onclick="if(event.target===this)closeModal('modalEntregaGate')">
+    <div class="modal">
+      <button class="modal-close" onclick="closeModal('modalEntregaGate')">&times;</button>
+      <h2>¿ENVÍO O RECOJO EN EL SITIO?</h2>
+      <p class="modal-sub">Estar registrado no asume retiro en taller. Elige cómo quieres recibir este pedido.</p>
+      <div class="delivery-choice-grid">
+        <button type="button" class="delivery-option active" id="optDomicilio" onclick="setModoEntrega('DOMICILIO')">
+          <div class="delivery-option-top">
+            <strong>🚚 ENVÍO</strong>
+            <span class="delivery-tag">DOMICILIO</span>
+          </div>
+          <span class="desc">Medellín, Área Metro o Inter Rapidísimo</span>
+        </button>
+        <button type="button" class="delivery-option" id="optRecojo" onclick="setModoEntrega('RECOJO')">
+          <div class="delivery-option-top">
+            <strong>🏪 RECOJO</strong>
+            <span class="delivery-tag">$ 0</span>
+          </div>
+          <span class="desc">Retiras directamente en el taller</span>
+        </button>
+      </div>
+      <form id="formEntregaGate" autocomplete="off" onsubmit="confirmarGateYMostrarCarrito(event)">
+        <div class="form-group"><label>NOMBRE COMPLETO</label><input type="text" id="gateNombre" autocomplete="off" required /></div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+          <div class="form-group"><label id="lblGateCedula">CÉDULA (CC)</label><input type="text" id="gateCedula" class="numeric-only" inputmode="numeric" required /></div>
+          <div class="form-group"><label>TELÉFONO / WHATSAPP (10 NÚMEROS)</label><input type="tel" id="gateTelefono" class="numeric-only" inputmode="numeric" minlength="10" maxlength="10" required /></div>
+        </div>
+        <div id="camposDomicilioGate">
+          <div class="form-group">
+            <label>MUNICIPIO / CIUDAD</label>
+            <input type="text" id="gateCiudad" autocomplete="off" oninput="filtrarMunicipios()" onfocus="filtrarMunicipios()" />
+            <div class="autocomplete-box" id="munAutocomplete"></div>
+          </div>
+          <div class="form-group"><label>DIRECCIÓN / BARRIO</label><input type="text" id="gateDireccion" autocomplete="off" /></div>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%; padding:13px;">CONTINUAR AL RESUMEN</button>
+        <button type="button" class="btn" style="width:100%; padding:11px; margin-top:8px;" onclick="modificarProductosDesdeGate()">SEGUIR AGREGANDO CALCAS</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="modalCart" onclick="if(event.target===this)closeModal('modalCart')">
+    <div class="modal">
+      <button class="modal-close" onclick="closeModal('modalCart')">&times;</button>
+      <h2>RESUMEN Y PRECIO FINAL</h2>
+      <div id="cartAlerts"></div>
+      <div id="cartItems"></div>
+      <div id="cartSummary" style="margin-top:12px;"></div>
+      <div id="waFallbackBox" style="display:none; margin-top:10px;"></div>
+      <div id="cartActions" style="display:flex; gap:8px; margin-top:14px; flex-wrap:wrap;">
+        <button class="btn" style="flex:1; min-width:140px; padding:12px;" onclick="modificarProductosCarrito()">MODIFICAR PRODUCTOS</button>
+        <button class="btn" style="flex:1; min-width:130px; padding:12px;" onclick="cambiarDatosEntrega()">CAMBIAR ENTREGA / CC</button>
+        <button class="btn btn-primary" id="btnConfirmarPedido" style="flex:2; min-width:180px; padding:12px;" onclick="finalizarPedido()">CONFIRMAR POR WHATSAPP</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay top-layer" id="modalInterrapidisimo" onclick="if(event.target===this)closeModal('modalInterrapidisimo')">
+    <div class="modal" style="max-width:420px;">
+      <button class="modal-close" onclick="closeModal('modalInterrapidisimo')">&times;</button>
+      <div class="alert alert-warning" style="margin-top:8px;">
+        📦 <strong>ENVÍO NACIONAL • INTER RAPIDÍSIMO</strong><br/>
+        Destino: <strong id="interDestinoTexto">RESTO DEL PAÍS</strong>.<br/>
+        El envío se hará por <strong>Inter Rapidísimo</strong> (tarifa según condición/fidelidad) y el tiempo de entrega ya depende de la transportadora.
+      </div>
+      <button class="btn btn-dark" style="width:100%; padding:12px;" onclick="closeModal('modalInterrapidisimo')">ENTENDIDO</button>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="modalLightbox" onclick="if(event.target===this)closeModal('modalLightbox')">
+    <div class="modal" style="max-width:650px;">
+      <button class="modal-close" onclick="closeModal('modalLightbox')">&times;</button>
+      <h2 id="lbTitle">CALCOMANÍA</h2>
+      <img id="lbImg" class="lightbox-img" src="" alt="" />
+      <p id="lbMeta" style="margin-top:10px; font-size:12px; font-weight:700; color:var(--muted);"></p>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="modalAdminAuth" onclick="if(event.target===this)closeModal('modalAdminAuth')">
+    <div class="modal" style="max-width:360px;">
+      <button class="modal-close" onclick="closeModal('modalAdminAuth')">&times;</button>
+      <h2>MODO ADMIN</h2>
+      <form onsubmit="handleAdminAuth(event)">
+        <div class="form-group">
+          <label>CONTRASEÑA</label>
+          <div class="pwd-wrap">
+            <input type="password" id="adminPassInput" inputmode="numeric" autocomplete="current-password" oninput="document.getElementById('adminAuthError').style.display='none'" required />
+            <button type="button" class="pwd-toggle" onclick="togglePwd('adminPassInput', this)">👁</button>
+          </div>
+        </div>
+        <div id="adminAuthError" class="alert alert-warning" style="display:none;">CONTRASEÑA INCORRECTA.</div>
+        <button type="submit" class="btn btn-dark" style="width:100%; padding:12px;">ACTIVAR</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="modalDistribuidoresAdmin" onclick="if(event.target===this)closeModal('modalDistribuidoresAdmin')">
+    <div class="modal" style="max-width:660px;">
+      <button class="modal-close" onclick="closeModal('modalDistribuidoresAdmin')">&times;</button>
+      <h2>DISTRIBUIDORES REGISTRADOS</h2>
+      <input type="text" id="distSearchInput" class="search-input" style="margin-bottom:10px;" placeholder="BUSCAR POR NEGOCIO, CC, CIUDAD O CORREO..." oninput="renderDistribuidoresAdmin()" />
+      <div id="distAdminMsg"></div>
+      <div id="distAdminList"><p style="color:#666;">CARGANDO...</p></div>
+    </div>
+  </div>
+
+  <div class="modal-overlay top-layer" id="modalEditarDistAdmin" onclick="if(event.target===this)closeModal('modalEditarDistAdmin')">
+    <div class="modal">
+      <button class="modal-close" onclick="closeModal('modalEditarDistAdmin')">&times;</button>
+      <h2>EDITAR DISTRIBUIDOR</h2>
+      <form onsubmit="handleGuardarDistAdmin(event)">
+        <div class="form-group"><label>ID</label><input type="text" id="edDistId" readonly /></div>
+        <div class="form-group"><label>NEGOCIO / TIENDA</label><input type="text" id="edDistNegocio" required /></div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+          <div class="form-group"><label>CÉDULA (CC)</label><input type="text" id="edDistCedula" class="numeric-only" inputmode="numeric" /></div>
+          <div class="form-group"><label>TELÉFONO (10 NÚMEROS)</label><input type="tel" id="edDistTelefono" class="numeric-only" inputmode="numeric" minlength="10" maxlength="10" required /></div>
+        </div>
+        <div class="form-group"><label>CIUDAD</label><input type="text" id="edDistCiudad" required /></div>
+        <div class="form-group"><label>DIRECCIÓN</label><input type="text" id="edDistDireccion" /></div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+          <div class="form-group"><label>PEDIDOS REALIZADOS</label><input type="number" min="0" id="edDistPedidos" value="0" /></div>
+          <div class="form-group"><label>ESTADO</label><select id="edDistEstado"><option value="ACTIVO">ACTIVO</option><option value="INACTIVO">INACTIVO</option></select></div>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%; padding:12px;">GUARDAR CAMBIOS</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="modalDist" onclick="if(event.target===this)closeModal('modalDist')">
+    <div class="modal">
+      <button class="modal-close" onclick="closeModal('modalDist')">&times;</button>
+      <h2>PORTAL DISTRIBUIDORES</h2>
+      <div style="display:flex; gap:8px; margin-bottom:14px;">
+        <button class="btn btn-dark" id="tabLogin" style="flex:1" onclick="switchDistTab('login')">INICIAR SESIÓN</button>
+        <button class="btn" id="tabReg" style="flex:1" onclick="switchDistTab('reg')">REGISTRARME</button>
+      </div>
+      <form id="formLogin" class="no-uppercase" onsubmit="handleLogin(event)">
+        <div class="form-group"><label>CORREO</label><input type="email" id="loginCorreo" class="no-uppercase" required /></div>
+        <div class="form-group"><label>CLAVE</label><div class="pwd-wrap"><input type="password" id="loginClave" required /><button type="button" class="pwd-toggle" onclick="togglePwd('loginClave', this)">👁</button></div></div>
+        <button type="submit" class="btn btn-primary" style="width:100%; padding:12px;">INGRESAR</button>
+      </form>
+      <form id="formReg" class="no-uppercase" style="display:none;" onsubmit="prepararRegistroClave(event)">
+        <div class="form-group"><label>NEGOCIO / TIENDA</label><input type="text" id="regNegocio" required /></div>
+        <div class="form-group"><label>CÉDULA (CC)</label><input type="text" id="regCedula" class="numeric-only" inputmode="numeric" required /></div>
+        <div class="form-group"><label>TELÉFONO / WHATSAPP (10 NÚMEROS)</label><input type="tel" id="regTelefono" class="numeric-only" inputmode="numeric" minlength="10" maxlength="10" required /></div>
+        <div class="form-group"><label>CIUDAD</label><input type="text" id="regCiudad" required /></div>
+        <div class="form-group"><label>DIRECCIÓN</label><input type="text" id="regDireccion" required /></div>
+        <div class="form-group"><label>CORREO</label><input type="email" id="regCorreo" class="no-uppercase" required /></div>
+        <button type="submit" class="btn btn-primary" style="width:100%; padding:12px;">CREAR CUENTA</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-overlay top-layer" id="modalPasswordRegistro" onclick="if(event.target===this)closeModal('modalPasswordRegistro')">
+    <div class="modal" style="max-width:420px;">
+      <button class="modal-close" onclick="closeModal('modalPasswordRegistro')">&times;</button>
+      <h2>AGREGAR CONTRASEÑA</h2>
+      <form onsubmit="confirmarRegistroConClave(event)">
+        <div class="form-group"><label>CONTRASEÑA</label><div class="pwd-wrap"><input type="password" id="regClave1" minlength="4" required /><button type="button" class="pwd-toggle" onclick="togglePwd('regClave1', this)">👁</button></div></div>
+        <div class="form-group"><label>CONFIRMAR CONTRASEÑA</label><div class="pwd-wrap"><input type="password" id="regClave2" minlength="4" required /><button type="button" class="pwd-toggle" onclick="togglePwd('regClave2', this)">👁</button></div></div>
+        <div id="regClaveError" class="alert alert-warning" style="display:none;">LAS CONTRASEÑAS NO COINCIDEN.</div>
+        <button type="submit" class="btn btn-primary" style="width:100%; padding:12px;">CONFIRMAR Y CREAR CUENTA</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="modalAnulados" onclick="if(event.target===this)closeModal('modalAnulados')">
+    <div class="modal" style="max-width:520px;">
+      <button class="modal-close" onclick="closeModal('modalAnulados')">&times;</button>
+      <h2>CÓDIGOS ANULADOS</h2>
+      <div id="anuladosList"></div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="modalReactivar" onclick="if(event.target===this)closeModal('modalReactivar')">
+    <div class="modal">
+      <button class="modal-close" onclick="closeModal('modalReactivar')">&times;</button>
+      <h2>REACTIVAR CÓDIGO</h2>
+      <form onsubmit="handleReactivarProducto(event)">
+        <div class="form-group"><label>CÓDIGO</label><input type="text" id="reactCodigo" readonly /></div>
+        <div class="form-group"><label>NOMBRE</label><input type="text" id="reactNombre" required /></div>
+        <div class="form-group"><label>CATEGORÍA</label><input type="text" id="reactCategoria" value="GENERAL" required /></div>
+        <div style="display:flex; gap:8px;">
+          <div class="form-group" style="flex:1"><label>PRECIO CLIENTE</label><input type="text" id="reactPrecioCli" class="price-input" required /></div>
+          <div class="form-group" style="flex:1"><label>PRECIO DIST.</label><input type="text" id="reactPrecioDist" class="price-input" required /></div>
+        </div>
+        <div class="form-group"><label>MEDIDA</label><input type="text" id="reactMedidas" value="8X10 CM" /></div>
+        <div class="form-group"><label>STOCK BLANCO</label><input type="number" min="0" id="reactStockBlanco" value="10" /></div>
+        <button type="submit" class="btn btn-primary" style="width:100%; padding:12px;">REACTIVAR</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="modalAdmin" onclick="if(event.target===this)closeModal('modalAdmin')">
+    <div class="modal">
+      <button class="modal-close" onclick="closeModal('modalAdmin')">&times;</button>
+      <h2 id="admTitle">AGREGAR CALCOMANÍA</h2>
+      <form id="formAdmin" onsubmit="handleGuardarProducto(event)">
+        <div class="form-group"><label>CÓDIGO</label><input type="text" id="admCodigo" readonly /></div>
+        <div class="form-group"><label>NOMBRE</label><input type="text" id="admNombre" required /></div>
+        <div class="form-group"><label>CATEGORÍA</label><input type="text" id="admCategoria" required /></div>
+        <div style="display:flex; gap:8px;">
+          <div class="form-group" style="flex:1"><label>PRECIO CLIENTE</label><input type="text" id="admPrecioCli" class="price-input" required /></div>
+          <div class="form-group" style="flex:1"><label>PRECIO DIST.</label><input type="text" id="admPrecioDist" class="price-input" required /></div>
+        </div>
+        <div style="display:flex; gap:8px;">
+          <div class="form-group" style="flex:1"><label>ALTO (CM)</label><input type="number" step="0.1" id="admAlto" required /></div>
+          <div class="form-group" style="flex:1"><label>ANCHO (CM)</label><input type="number" step="0.1" id="admAncho" required /></div>
+        </div>
+        <div class="form-group">
+          <label>PAPELES Y STOCK</label>
+          <div class="check-group">
+            <label class="check-pill"><input type="checkbox" name="admPapel" value="BLANCO" onchange="syncPaperStockInputs()" /> BLANCO</label>
+            <label class="check-pill"><input type="checkbox" name="admPapel" value="HOLOGRAFICO" onchange="syncPaperStockInputs()" /> HOLOGRÁFICO</label>
+            <label class="check-pill"><input type="checkbox" name="admPapel" value="REFLECTIVO" onchange="syncPaperStockInputs()" /> REFLECTIVO</label>
+          </div>
+          <div class="paper-stock-list">
+            <div class="paper-stock-row" id="rowStockBLANCO"><label>BLANCO</label><input type="number" min="0" id="stockBLANCO" value="0" /></div>
+            <div class="paper-stock-row" id="rowStockHOLOGRAFICO"><label>HOLOGRÁFICO</label><input type="number" min="0" id="stockHOLOGRAFICO" value="0" /></div>
+            <div class="paper-stock-row" id="rowStockREFLECTIVO"><label>REFLECTIVO</label><input type="number" min="0" id="stockREFLECTIVO" value="0" /></div>
+          </div>
+        </div>
+        <div class="form-group">
+          <label id="lblAdmImagen">SUBIR FOTO (SE COMPRIME A JPG)</label>
+          <div class="img-preview-box" id="admImgPreviewBox">
+            <img id="admImgPreview" src="" alt="Vista previa" />
+            <div class="img-meta" id="admImgMeta">IMAGEN ACTUAL REGISTRADA</div>
+          </div>
+          <input type="file" id="admFile" accept="image/*" onchange="handleAdmFileChange()" />
+        </div>
+        <div class="form-group"><label>O URL DRIVE</label><input type="text" id="admUrl" oninput="syncAdmPreviewFromUrl()" /></div>
+        <button type="submit" id="btnGuardarProd" class="btn btn-dark" style="width:100%; padding:12px;">GUARDAR</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwl5A6_SkI562AAcinqyVaYFiuxrLd6pigHzLggLfpGy1P52vXaXhKgEKK6UC9TH7E5/exec';
+    const ADMIN_PASS = '9124';
+    const MIN_PRIMER_ENVIO_GRATIS = 100000;
+    const MIN_COMPRA_DIST_PRIMERA = 50000;
+    const MIN_COMPRA_DIST_RECOMPRA = 20000;
+    const UMBRAL_ENVIO_FIDELIDAD = 50000;
+    const ENVIO_FUERA_VALLE_FIDELIDAD = 10000;
+
+    let ADMIN_UNLOCKED = sessionStorage.getItem('artesa_admin_auth') === '1';
+    let PROXIMO_CODIGO = 'ART-0001';
+    let EDITANDO_ID = null;
+
+    const MUNICIPIOS_COBERTURA = [
+      'MEDELLÍN (ANTIOQUIA)', 'BELLO (ANTIOQUIA)', 'ENVIGADO (ANTIOQUIA)', 'ITAGÜÍ (ANTIOQUIA)',
+      'SABANETA (ANTIOQUIA)', 'SAN ANTONIO DE PRADO (MEDELLÍN)', 'CALDAS (ANTIOQUIA)',
+      'BOGOTÁ D.C.', 'CALI (VALLE DEL CAUCA)', 'BARRANQUILLA (ATLÁNTICO)', 'CARTAGENA (BOLÍVAR)',
+      'BUCARAMANGA (SANTANDER)', 'PEREIRA (RISARALDA)', 'MANIZALES (CALDAS)', 'ARMENIA (QUINDÍO)'
+    ];
+
+    let CONFIG = {
+      whatsapp: '3104999335',
+      negocio: 'ARTESA_NIA',
+      logoUrl: localStorage.getItem('artesa_logo_url') || '',
+      compraMinimaDist: 50000,
+      envioGratisDesde: 100000,
+      costoEnvioBase: 12000,
+      metodoPago: 'CONTRA ENTREGA'
+    };
+
+    let PRODUCTOS = [];
+    let DISTRIBUIDORES_ADMIN = [];
+    let CARRITO = JSON.parse(localStorage.getItem('artesa_carrito') || '[]');
+    let DISTRIBUIDOR = JSON.parse(localStorage.getItem('artesa_dist') || 'null');
+    let ENTREGA_CONFIRMADA = null;
+    let ASUMIO_ENVIO_PRIMER_PEDIDO = false;
+    let BORRADOR_ENTREGA_PENDIENTE = null;
+    let MODO_EDICION_CARRITO = false;
+    let MODO_ENTREGA = 'DOMICILIO';
+    let CATEGORIA_ACTIVA = 'TODAS';
+    let ULTIMO_DESTINO_AVISADO = '';
+    let REGISTRO_PENDIENTE = null;
+    let RESOLVER_CONFIRMAR = null;
+
+    function syncBrandDisplay(loaded) {
+      const img = document.getElementById('brandLogoImg');
+      const txt = document.getElementById('brandText');
+      if (!img || !txt) return;
+      if (loaded && img.src) {
+        img.classList.add('active');
+        txt.style.display = 'none';
+      } else {
+        img.classList.remove('active');
+        txt.style.display = 'inline';
+      }
+    }
+
+    function applyBrandLogo(url) {
+      const clean = String(url || '').trim();
+      CONFIG.logoUrl = clean;
+      if (clean) localStorage.setItem('artesa_logo_url', clean);
+      else localStorage.removeItem('artesa_logo_url');
+      const img = document.getElementById('brandLogoImg');
+      if (!img) return;
+      if (!clean) {
+        img.removeAttribute('src');
+        syncBrandDisplay(false);
+        return;
+      }
+      img.src = clean;
+      if (img.complete && img.naturalWidth > 0) syncBrandDisplay(true);
+    }
+
+    function syncLogoPreviewFromUrl() {
+      const url = document.getElementById('logoUrlInput').value.trim();
+      const box = document.getElementById('logoPreviewBox');
+      const img = document.getElementById('logoPreviewImg');
+      const meta = document.getElementById('logoPreviewMeta');
+      if (url) {
+        img.src = url;
+        box.classList.add('active');
+        meta.textContent = 'LOGO REGISTRADO';
+      } else {
+        img.src = '';
+        box.classList.remove('active');
+        meta.textContent = 'SIN LOGO';
+      }
+    }
+
+    function openModalLogoAdmin() {
+      if (!ADMIN_UNLOCKED) return;
+      document.getElementById('logoAdminMsg').innerHTML = '';
+      document.getElementById('logoFile').value = '';
+      document.getElementById('logoUrlInput').value = CONFIG.logoUrl || '';
+      syncLogoPreviewFromUrl();
+      openModal('modalLogoAdmin');
+    }
+
+    async function handleLogoFileChange() {
+      const file = document.getElementById('logoFile').files[0];
+      if (!file) return;
+      const comp = await comprimirImagenAJpg(file, 600, 0.88);
+      document.getElementById('logoPreviewImg').src = comp.dataUrl;
+      document.getElementById('logoPreviewBox').classList.add('active');
+      document.getElementById('logoPreviewMeta').textContent = `JPG ${comp.width}x${comp.height} • ~${comp.kb} KB`;
+    }
+
+    async function handleGuardarLogoAdmin(e) {
+      e.preventDefault();
+      const msg = document.getElementById('logoAdminMsg');
+      const btn = document.getElementById('btnGuardarLogo');
+      const file = document.getElementById('logoFile').files[0];
+      let url = document.getElementById('logoUrlInput').value.trim();
+      const payload = { action: 'guardarLogo', urlImagen: url };
+      if (file) {
+        const up = await comprimirImagenAJpg(file, 600, 0.88);
+        payload.imagenBase64 = up.base64;
+        payload.imagenMime = up.mime;
+        payload.imagenNombre = `LOGO_ARTESA_NIA_${up.nombre}`;
+      }
+      if (!file && !url) {
+        msg.innerHTML = '<div class="alert alert-warning">SUBE UNA IMAGEN O PEGA UNA URL.</div>';
+        return;
+      }
+      btn.disabled = true;
+      msg.innerHTML = '';
+      try {
+        const res = await fetch(SCRIPT_URL, { method: 'POST', body: JSON.stringify(payload) });
+        const json = await res.json();
+        if (json && json.ok) {
+          url = json.logoUrl || json.urlImagen || url;
+          applyBrandLogo(url);
+          document.getElementById('logoUrlInput').value = url;
+          syncLogoPreviewFromUrl();
+          msg.innerHTML = '<div class="alert alert-success">✅ LOGO GUARDADO.</div>';
+        } else {
+          msg.innerHTML = `<div class="alert alert-warning">⚠️ ${(json && json.error) || 'NO SE PUDO GUARDAR EL LOGO EN DRIVE.'}</div>`;
+        }
+      } catch (err) {
+        msg.innerHTML = '<div class="alert alert-warning">⚠️ ERROR DE CONEXIÓN AL GUARDAR LOGO.</div>';
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    async function quitarLogoAdmin() {
+      const ok = await mostrarConfirmar('¿QUITAR EL LOGO ACTUAL DEL CATÁLOGO?');
+      if (!ok) return;
+      try {
+        await fetch(SCRIPT_URL, { method: 'POST', body: JSON.stringify({ action: 'guardarLogo', urlImagen: '' }) });
+      } catch (e) {}
+      applyBrandLogo('');
+      document.getElementById('logoUrlInput').value = '';
+      syncLogoPreviewFromUrl();
+      document.getElementById('logoAdminMsg').innerHTML = '<div class="alert alert-info">LOGO QUITADO.</div>';
+    }
+
+    function generarCodigoFactura() {
+      const now = new Date();
+      const y = String(now.getFullYear()).slice(-2);
+      const m = String(now.getMonth() + 1).padStart(2, '0');
+      const d = String(now.getDate()).padStart(2, '0');
+      const rnd = Math.floor(1000 + Math.random() * 9000);
+      return `FAC-${y}${m}${d}-${rnd}`;
+    }
+
+    function mostrarAviso(mensaje, tipo = 'warning', titulo = 'AVISO') {
+      document.getElementById('avisoTitulo').textContent = titulo;
+      const box = document.getElementById('avisoCuerpo');
+      box.className = `alert alert-${tipo}`;
+      box.textContent = mensaje;
+      openModal('modalAviso');
+    }
+    function cerrarAviso() { closeModal('modalAviso'); }
+
+    function mostrarConfirmar(mensaje) {
+      return new Promise(resolve => {
+        RESOLVER_CONFIRMAR = resolve;
+        document.getElementById('confirmarTexto').textContent = mensaje;
+        openModal('modalConfirmar');
+      });
+    }
+    function resolverConfirmar(val) {
+      closeModal('modalConfirmar');
+      if (RESOLVER_CONFIRMAR) { const fn = RESOLVER_CONFIRMAR; RESOLVER_CONFIRMAR = null; fn(val); }
+    }
+
+    function togglePwd(inputId, btn) {
+      const inp = document.getElementById(inputId);
+      if (!inp) return;
+      const show = inp.type === 'password';
+      inp.type = show ? 'text' : 'password';
+      btn.textContent = show ? '🙈' : '👁';
+    }
+
+    const normalizarTexto = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase().trim();
+    const soloDigitos = s => String(s || '').replace(/\D+/g, '');
+    const esTelefonoValido = tel => /^\d{10}$/.test(soloDigitos(tel));
+
+    function obtenerStockDisponibleItem(prod, papel) {
+      if (!prod) return 0;
+      const map = prod.stockPorPapel || {};
+      if (papel && Object.prototype.hasOwnProperty.call(map, papel)) {
+        return Math.max(0, Number(map[papel]) || 0);
+      }
+      const papeles = Array.isArray(prod.papelesFondo) && prod.papelesFondo.length ? prod.papelesFondo : ['BLANCO'];
+      const sumaPapeles = papeles.reduce((a, pp) => a + (Number(map[pp]) || 0), 0);
+      return Math.max(0, sumaPapeles || Number(prod.stockDisponible) || 0);
+    }
+
+    function normalizarCatalogoRecientes(lista) {
+      return (Array.isArray(lista) ? lista : []).map((p, idx) => {
+        const rawDate = p.fechaCreacion || p.creadoEn || p.fecha || '';
+        const parsedTime = rawDate ? Date.parse(rawDate) : NaN;
+        const seqNum = Number(String(p.id || '').replace(/\D+/g, '')) || idx;
+        return Object.assign({}, p, {
+          _idx: idx,
+          _time: Number.isFinite(parsedTime) ? parsedTime : null,
+          _seq: seqNum
+        });
+      });
+    }
+
+    function ordenarProductos(lista, modo) {
+      const arr = lista.slice();
+      if (modo === 'NOMBRE') {
+        return arr.sort((a, b) => String(a.nombre || '').localeCompare(String(b.nombre || ''), 'es'));
+      }
+      if (modo === 'PRECIO_ASC') {
+        return arr.sort((a, b) => (DISTRIBUIDOR ? a.precioDistribuidor : a.precioCliente) - (DISTRIBUIDOR ? b.precioDistribuidor : b.precioCliente));
+      }
+      if (modo === 'PRECIO_DESC') {
+        return arr.sort((a, b) => (DISTRIBUIDOR ? b.precioDistribuidor : b.precioCliente) - (DISTRIBUIDOR ? a.precioDistribuidor : a.precioCliente));
+      }
+      const tieneFechas = arr.some(p => p._time !== null);
+      if (tieneFechas) {
+        return arr.sort((a, b) => {
+          const ta = a._time ?? -Infinity;
+          const tb = b._time ?? -Infinity;
+          if (tb !== ta) return tb - ta;
+          return (b._seq - a._seq) || (b._idx - a._idx);
+        });
+      }
+      return arr.reverse();
+    }
+
+    function syncEditCartBanner() {
+      const banner = document.getElementById('editCartBanner');
+      if (banner) banner.style.display = (MODO_EDICION_CARRITO && CARRITO.length > 0) ? 'block' : 'none';
+    }
+
+    function pedidosDistribuidor() {
+      return DISTRIBUIDOR ? (Number(DISTRIBUIDOR.pedidosRealizados) || 0) : 0;
+    }
+
+    function esPrimerPedidoDistribuidor() {
+      return Boolean(DISTRIBUIDOR && pedidosDistribuidor() === 0);
+    }
+
+    function minimoDistribuidorActual() {
+      if (!DISTRIBUIDOR) return 0;
+      return esPrimerPedidoDistribuidor() ? MIN_COMPRA_DIST_PRIMERA : MIN_COMPRA_DIST_RECOMPRA;
+    }
+
+    function subtotalDistribuidorRaw() {
+      return CARRITO.reduce((acc, ci) => {
+        const p = PRODUCTOS.find(x => x.id === ci.id);
+        if (!p) return acc;
+        return acc + ((DISTRIBUIDOR ? p.precioDistribuidor : p.precioCliente) * ci.qty);
+      }, 0);
+    }
+
+    function aplicaPrecioClientePorMinimoPrimerCompra() {
+      if (!DISTRIBUIDOR || !esPrimerPedidoDistribuidor()) return false;
+      return subtotalDistribuidorRaw() < MIN_COMPRA_DIST_PRIMERA;
+    }
+
+    function calcularSubtotalCarrito(forzarCliente = false) {
+      const cobrarCliente = forzarCliente || aplicaPrecioClientePorMinimoPrimerCompra();
+      return CARRITO.reduce((acc, ci) => {
+        const p = PRODUCTOS.find(x => x.id === ci.id);
+        if (!p) return acc;
+        const unit = (!cobrarCliente && DISTRIBUIDOR) ? p.precioDistribuidor : p.precioCliente;
+        return acc + (unit * ci.qty);
+      }, 0);
+    }
+
+    function calcularEnvio(modo, ciudad, direccion) {
+      if (modo === 'RECOJO') return { zona: 'RECOJO EN EL SITIO', costo: 0, esInter: false, esRecojo: true, esValleAburra: true };
+      const c = normalizarTexto(ciudad);
+      const d = normalizarTexto(direccion);
+      const comb = `${c} ${d}`;
+      if (/SAN ANTONIO/.test(comb) || /\bCALDAS\b/.test(comb)) {
+        return { zona: c || 'SAN ANTONIO / CALDAS', costo: 18000, esInter: false, esRecojo: false, esValleAburra: true };
+      }
+      if (/\b(BELLO|SABANETA|ENVIGADO|ITAGUI)\b/.test(comb)) {
+        return { zona: c || 'AREA METROPOLITANA', costo: 15000, esInter: false, esRecojo: false, esValleAburra: true };
+      }
+      if (/\bMEDELLIN\b/.test(c)) {
+        return { zona: 'MEDELLÍN', costo: 12000, esInter: false, esRecojo: false, esValleAburra: true };
+      }
+      return { zona: c || 'RESTO DEL PAÍS', costo: 20000, esInter: true, esRecojo: false, esValleAburra: false };
+    }
+
+    function resolverCostoEnvioFinal(entrega, subtotal) {
+      const tarifa = calcularEnvio(entrega.modo, entrega.ciudad, entrega.direccion);
+      if (tarifa.esRecojo) return { tarifa, envio: 0, mensaje: '$ 0 (RECOJO)' };
+
+      const minimoGratis = Number(CONFIG.envioGratisDesde) || MIN_PRIMER_ENVIO_GRATIS;
+      const aplicaPromoPrimera = DISTRIBUIDOR && esPrimerPedidoDistribuidor() && !aplicaPrecioClientePorMinimoPrimerCompra();
+
+      if (aplicaPromoPrimera) {
+        if (subtotal >= minimoGratis) {
+          return { tarifa, envio: 0, mensaje: 'GRATIS (1.ER PEDIDO)' };
+        }
+        return { tarifa, envio: tarifa.costo, mensaje: formatCOP(tarifa.costo) };
+      }
+
+      if (DISTRIBUIDOR && !esPrimerPedidoDistribuidor() && subtotal > UMBRAL_ENVIO_FIDELIDAD) {
+        if (tarifa.esValleAburra) {
+          return { tarifa, envio: 0, mensaje: 'GRATIS (FIDELIDAD)' };
+        }
+        return {
+          tarifa,
+          envio: ENVIO_FUERA_VALLE_FIDELIDAD,
+          mensaje: `${formatCOP(ENVIO_FUERA_VALLE_FIDELIDAD)} (FIDELIDAD INTER RAPIDÍSIMO)`
+        };
+      }
+
+      return { tarifa, envio: tarifa.costo, mensaje: formatCOP(tarifa.costo) };
+    }
+
+    function setModoEntrega(modo) {
+      MODO_ENTREGA = modo;
+      document.getElementById('optDomicilio').classList.toggle('active', modo === 'DOMICILIO');
+      document.getElementById('optRecojo').classList.toggle('active', modo === 'RECOJO');
+      document.getElementById('camposDomicilioGate').style.display = modo === 'DOMICILIO' ? 'block' : 'none';
+      document.getElementById('gateCiudad').required = modo === 'DOMICILIO';
+      document.getElementById('gateDireccion').required = modo === 'DOMICILIO';
+      const ccInput = document.getElementById('gateCedula');
+      const ccLabel = document.getElementById('lblGateCedula');
+      ccInput.required = modo !== 'RECOJO';
+      ccLabel.textContent = modo === 'RECOJO' ? 'CÉDULA (CC) - OPCIONAL' : 'CÉDULA (CC)';
+    }
+
+    function filtrarMunicipios() {
+      const inp = document.getElementById('gateCiudad');
+      const box = document.getElementById('munAutocomplete');
+      const q = normalizarTexto(inp.value);
+      const matches = MUNICIPIOS_COBERTURA.filter(m => !q || normalizarTexto(m).includes(q)).slice(0, 16);
+      if (!matches.length) { box.classList.remove('open'); return; }
+      box.innerHTML = matches.map(m => `<div class="autocomplete-item" onclick="seleccionarMunicipio('${m.replace(/'/g, "\\'")}')"><span>${m}</span></div>`).join('');
+      box.classList.add('open');
+    }
+
+    function seleccionarMunicipio(m) {
+      const ciudadLimpia = m.split('(')[0].trim();
+      document.getElementById('gateCiudad').value = ciudadLimpia;
+      document.getElementById('munAutocomplete').classList.remove('open');
+      const tarifa = calcularEnvio('DOMICILIO', ciudadLimpia, document.getElementById('gateDireccion').value);
+      if (tarifa.esInter && ULTIMO_DESTINO_AVISADO !== ciudadLimpia) {
+        ULTIMO_DESTINO_AVISADO = ciudadLimpia;
+        document.getElementById('interDestinoTexto').textContent = m;
+        openModal('modalInterrapidisimo');
+      }
+    }
+
+    document.addEventListener('click', e => {
+      if (!e.target.closest('#camposDomicilioGate')) document.getElementById('munAutocomplete').classList.remove('open');
+    });
+
+    function modificarProductosCarrito() {
+      MODO_EDICION_CARRITO = true;
+      ENTREGA_CONFIRMADA = null;
+      ASUMIO_ENVIO_PRIMER_PEDIDO = false;
+      closeModal('modalCart');
+      syncEditCartBanner();
+    }
+
+    function modificarProductosDesdeGate() {
+      MODO_EDICION_CARRITO = true;
+      closeModal('modalEntregaGate');
+      syncEditCartBanner();
+    }
+
+    function seguirComprandoParaEnvioGratis() {
+      MODO_EDICION_CARRITO = true;
+      closeModal('modalPrimerEnvioMinimo');
+      closeModal('modalEntregaGate');
+      syncEditCartBanner();
+    }
+
+    function openCart() {
+      if (!CARRITO.length) {
+        MODO_EDICION_CARRITO = false;
+        syncEditCartBanner();
+        renderCart();
+        openModal('modalCart');
+        return;
+      }
+      prellenarGate();
+      openModal('modalEntregaGate');
+    }
+
+    function prellenarGate() {
+      const base = ENTREGA_CONFIRMADA || DISTRIBUIDOR || {};
+      document.getElementById('gateNombre').value = base.nombre || base.nombreNegocio || '';
+      document.getElementById('gateCedula').value = soloDigitos(base.cedula || base.nombreContacto || '');
+      document.getElementById('gateTelefono').value = soloDigitos(base.telefono || '');
+      document.getElementById('gateCiudad').value = base.ciudad || '';
+      document.getElementById('gateDireccion').value = base.direccion || '';
+      setModoEntrega(ENTREGA_CONFIRMADA ? ENTREGA_CONFIRMADA.modo : 'DOMICILIO');
+    }
+
+    function cambiarDatosEntrega() {
+      closeModal('modalCart');
+      prellenarGate();
+      openModal('modalEntregaGate');
+    }
+
+    function abrirResumenConEntrega(entrega) {
+      ENTREGA_CONFIRMADA = entrega;
+      MODO_EDICION_CARRITO = false;
+      syncEditCartBanner();
+      closeModal('modalEntregaGate');
+      renderCart();
+      openModal('modalCart');
+    }
+
+    function aceptarAsumirEnvioPrimerPedido() {
+      ASUMIO_ENVIO_PRIMER_PEDIDO = true;
+      closeModal('modalPrimerEnvioMinimo');
+      if (BORRADOR_ENTREGA_PENDIENTE) {
+        const entrega = BORRADOR_ENTREGA_PENDIENTE;
+        BORRADOR_ENTREGA_PENDIENTE = null;
+        abrirResumenConEntrega(entrega);
+      }
+    }
+
+    function confirmarGateYMostrarCarrito(e) {
+      e.preventDefault();
+      const nombre = document.getElementById('gateNombre').value.trim().toUpperCase();
+      const cedula = soloDigitos(document.getElementById('gateCedula').value);
+      const telefono = soloDigitos(document.getElementById('gateTelefono').value);
+      const ciudad = MODO_ENTREGA === 'DOMICILIO' ? document.getElementById('gateCiudad').value.trim().toUpperCase() : 'MEDELLÍN';
+      const direccion = MODO_ENTREGA === 'DOMICILIO' ? document.getElementById('gateDireccion').value.trim().toUpperCase() : 'RECOJO EN TALLER';
+
+      if (!nombre) { mostrarAviso('COMPLETA TU NOMBRE COMPLETO.'); return; }
+      if (!esTelefonoValido(telefono)) { mostrarAviso('EL TELÉFONO / WHATSAPP DEBE TENER EXACTAMENTE 10 NÚMEROS.'); return; }
+      if (MODO_ENTREGA === 'DOMICILIO' && (!cedula || !ciudad || !direccion)) { mostrarAviso('COMPLETA CÉDULA, MUNICIPIO Y DIRECCIÓN.'); return; }
+
+      const entrega = { modo: MODO_ENTREGA, nombre, cedula, telefono, ciudad, direccion };
+      const subtotal = calcularSubtotalCarrito();
+      const minimoGratis = Number(CONFIG.envioGratisDesde) || MIN_PRIMER_ENVIO_GRATIS;
+      const tarifa = calcularEnvio(entrega.modo, entrega.ciudad, entrega.direccion);
+
+      if (entrega.modo === 'DOMICILIO' && esPrimerPedidoDistribuidor() && !aplicaPrecioClientePorMinimoPrimerCompra() && subtotal < minimoGratis && !ASUMIO_ENVIO_PRIMER_PEDIDO) {
+        BORRADOR_ENTREGA_PENDIENTE = entrega;
+        document.getElementById('promoSubtotal').textContent = formatCOP(subtotal);
+        document.getElementById('promoFaltante').textContent = formatCOP(Math.max(0, minimoGratis - subtotal));
+        document.getElementById('promoZona').textContent = tarifa.zona;
+        document.getElementById('promoCostoEnvio').textContent = formatCOP(tarifa.costo);
+        openModal('modalPrimerEnvioMinimo');
+        return;
+      }
+
+      abrirResumenConEntrega(entrega);
+    }
+
+    function renderCart() {
+      const itemsWrap = document.getElementById('cartItems');
+      const sumWrap = document.getElementById('cartSummary');
+      const alertWrap = document.getElementById('cartAlerts');
+      const actionsWrap = document.getElementById('cartActions');
+      const fallbackBox = document.getElementById('waFallbackBox');
+      const btnConf = document.getElementById('btnConfirmarPedido');
+      if (fallbackBox) fallbackBox.style.display = 'none';
+
+      if (!CARRITO.length) {
+        itemsWrap.innerHTML = '<p style="color:#666; padding:14px 0;">TU CARRITO ESTÁ VACÍO.</p>';
+        sumWrap.innerHTML = ''; alertWrap.innerHTML = '';
+        if (actionsWrap) actionsWrap.style.display = 'none';
+        btnConf.disabled = true; return;
+      }
+
+      const cobrarCliente = aplicaPrecioClientePorMinimoPrimerCompra();
+      let subtotal = 0;
+      const stockAlerts = [];
+      itemsWrap.innerHTML = CARRITO.map(ci => {
+        const p = PRODUCTOS.find(x => x.id === ci.id);
+        if (!p) return '';
+        const unit = (!cobrarCliente && DISTRIBUIDOR) ? p.precioDistribuidor : p.precioCliente;
+        const maxStock = obtenerStockDisponibleItem(p, ci.papel);
+        if (ci.qty > maxStock) {
+          stockAlerts.push(`⚠️ <strong>${p.id}</strong> (${ci.papel || 'BLANCO'}): pediste ${ci.qty}, pero solo hay ${maxStock} en inventario.`);
+        }
+        subtotal += unit * ci.qty;
+        return `<div class="cart-item">
+          <div><div style="font-size:13px;font-weight:800;">${p.id} • ${p.nombre}</div><div style="font-size:11px;color:#666;">${formatCOP(unit)} c/u • ${ci.papel || 'BLANCO'} • Stock: ${maxStock}</div></div>
+          <div class="qty-ctrl">
+            <button type="button" onclick="changeQty('${ci.key}', -1)">-</button>
+            <input type="number" class="qty-input" min="1" max="${maxStock}" value="${ci.qty}" onchange="setQtyManual('${ci.key}', this.value)" />
+            <button type="button" onclick="changeQty('${ci.key}', 1)">+</button>
+            <button type="button" class="btn-rm" onclick="removeCartItem('${ci.key}')">✕</button>
+          </div>
+        </div>`;
+      }).join('');
+
+      if (!ENTREGA_CONFIRMADA) {
+        alertWrap.innerHTML = '<div class="alert alert-warning">CONFIRMA SI NECESITAS ENVÍO O RECOJO EN EL SITIO.</div>';
+        sumWrap.innerHTML = `<div class="summary-row summary-total"><span>TOTAL FINAL</span><span>PENDIENTE</span></div>`;
+        if (actionsWrap) actionsWrap.style.display = 'none';
+        btnConf.disabled = true; return;
+      }
+
+      const { tarifa, envio, mensaje } = resolverCostoEnvioFinal(ENTREGA_CONFIRMADA, subtotal);
+      const minimoGratis = Number(CONFIG.envioGratisDesde) || MIN_PRIMER_ENVIO_GRATIS;
+
+      const alerts = [];
+      if (stockAlerts.length) {
+        alerts.push(`<div class="alert alert-warning">NO HAY SUFICIENTE STOCK EN INVENTARIO:<br/>${stockAlerts.join('<br/>')}</div>`);
+      }
+      if (cobrarCliente) {
+        alerts.push(`<div class="alert alert-warning">⚠️ Lastimosamente, como no superas el monto mínimo de <strong>${formatCOP(MIN_COMPRA_DIST_PRIMERA)}</strong> de tu primera compra como distribuidor, se te cobrará a <strong>precio de cliente normal</strong>.</div>`);
+      }
+      if (tarifa.esInter) {
+        alerts.push(`<div class="alert alert-warning">📦 ENVÍO NACIONAL POR <strong>INTER RAPIDÍSIMO</strong> (${mensaje}). EL TIEMPO DE ENTREGA DEPENDE DE LA TRANSPORTADORA.</div>`);
+      } else if (esPrimerPedidoDistribuidor() && !cobrarCliente && subtotal < minimoGratis && ASUMIO_ENVIO_PRIMER_PEDIDO && !tarifa.esRecojo) {
+        alerts.push(`<div class="alert alert-info">ASUMISTE EL ENVÍO (${formatCOP(envio)}) POR COMPRA MENOR A ${formatCOP(minimoGratis)}.</div>`);
+      }
+      alertWrap.innerHTML = alerts.join('');
+
+      if (actionsWrap) actionsWrap.style.display = 'flex';
+      btnConf.disabled = stockAlerts.length > 0;
+
+      sumWrap.innerHTML = `
+        <div class="summary-row"><span>CLIENTE</span><strong>${ENTREGA_CONFIRMADA.nombre}</strong></div>
+        <div class="summary-row"><span>TARIFA</span><strong>${cobrarCliente ? 'PRECIO CLIENTE (NO ALCANZÓ MÍNIMO 1.ª COMPRA)' : (DISTRIBUIDOR ? 'DISTRIBUIDOR' : 'CLIENTE')}</strong></div>
+        <div class="summary-row"><span>ENTREGA</span><strong>${tarifa.esRecojo ? 'RECOJO EN EL SITIO' : (tarifa.esInter ? 'INTER RAPIDÍSIMO • ' + ENTREGA_CONFIRMADA.ciudad : 'ENVÍO • ' + ENTREGA_CONFIRMADA.ciudad)}</strong></div>
+        <div class="summary-row"><span>SUBTOTAL</span><strong>${formatCOP(subtotal)}</strong></div>
+        <div class="summary-row"><span>ENVÍO</span><strong>${mensaje}</strong></div>
+        <div class="summary-row summary-total"><span>TOTAL FINAL</span><span>${formatCOP(subtotal + envio)}</span></div>
+      `;
+    }
+
+    function construirUrlWhatsApp(msg) {
+      const telLimpio = soloDigitos(CONFIG.whatsapp || '3104999335');
+      const numero = telLimpio.startsWith('57') ? telLimpio : '57' + telLimpio;
+      return `https://wa.me/${numero}?text=${encodeURIComponent(msg)}`;
+    }
+
+    function copiarTextoWhatsApp(texto) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(texto).then(() => mostrarAviso('MENSAJE COPIADO AL PORTAPAPELES.', 'success', 'COPIADO'));
+      }
+    }
+
+    async function finalizarPedido() {
+      if (!ENTREGA_CONFIRMADA) { openModal('modalEntregaGate'); return; }
+      const excedidos = [];
+      CARRITO.forEach(ci => {
+        const p = PRODUCTOS.find(x => x.id === ci.id);
+        if (!p) return;
+        const maxStock = obtenerStockDisponibleItem(p, ci.papel);
+        if (ci.qty > maxStock) {
+          excedidos.push(`${p.id} (${ci.papel || 'BLANCO'}): pediste ${ci.qty}, disponible ${maxStock}`);
+        }
+      });
+      if (excedidos.length) {
+        mostrarAviso(`NO HAY SUFICIENTE STOCK EN INVENTARIO:\n${excedidos.join('\n')}`, 'warning', 'STOCK INSUFICIENTE');
+        renderCart();
+        return;
+      }
+
+      const cobrarCliente = aplicaPrecioClientePorMinimoPrimerCompra();
+      const subtotal = calcularSubtotalCarrito();
+      const codigoFactura = generarCodigoFactura();
+      let qtyTotal = 0;
+      const detalle = CARRITO.map(ci => {
+        const p = PRODUCTOS.find(x => x.id === ci.id);
+        if (!p) return null;
+        const unit = (!cobrarCliente && DISTRIBUIDOR) ? p.precioDistribuidor : p.precioCliente;
+        qtyTotal += ci.qty;
+        return { id: p.id, nombre: p.nombre, medidas: p.medidas, papel: ci.papel, qty: ci.qty, unit };
+      }).filter(Boolean);
+
+      if (!detalle.length) { mostrarAviso('NO HAY PRODUCTOS VÁLIDOS EN EL CARRITO.'); return; }
+
+      const { tarifa, envio, mensaje } = resolverCostoEnvioFinal(ENTREGA_CONFIRMADA, subtotal);
+      const total = subtotal + envio;
+
+      const envioLineaWa = tarifa.esRecojo
+        ? ''
+        : `\nEnvío: ${mensaje}${tarifa.esInter ? ' (Inter Rapidísimo - tiempo sujeto a transportadora)' : ''}`;
+      const notaMinimoWa = cobrarCliente
+        ? `\nNota: Primera compra menor a $ 50.000, se cobra a precio de cliente normal.`
+        : '';
+      const msg = `*NUEVO PEDIDO ${codigoFactura} - ARTESA_NIA*\n` +
+        `Cliente: ${ENTREGA_CONFIRMADA.nombre}\nTel: ${ENTREGA_CONFIRMADA.telefono}\n` +
+        `Entrega: ${tarifa.esRecojo ? 'RECOJO EN EL SITIO' : 'ENVÍO - ' + ENTREGA_CONFIRMADA.ciudad + ' (' + ENTREGA_CONFIRMADA.direccion + ')'}\n\n` +
+        detalle.map(d => `• [${d.id}] ${d.qty}x ${d.nombre} [${d.papel || 'BLANCO'}] (${formatCOP(d.unit * d.qty)})`).join('\n') +
+        `\n\nSubtotal: ${formatCOP(subtotal)}${envioLineaWa}${notaMinimoWa}\n*TOTAL: ${formatCOP(total)}*\nPago: ${CONFIG.metodoPago}`;
+
+      const waUrl = construirUrlWhatsApp(msg);
+      const popup = window.open(waUrl, '_blank', 'noopener,noreferrer');
+
+      const fallbackBox = document.getElementById('waFallbackBox');
+      if (fallbackBox) {
+        fallbackBox.style.display = 'block';
+        fallbackBox.innerHTML = `<div class="alert alert-success">
+          ✅ Pedido <strong>${codigoFactura}</strong> listo${popup ? ' (WhatsApp abierto)' : ' (si no abrió, toca aquí)'}:<br/>
+          <div style="display:flex; gap:8px; margin-top:8px; flex-wrap:wrap;">
+            <a class="btn btn-dark" style="padding:7px 12px;" href="${waUrl}" target="_blank" rel="noopener noreferrer">ABRIR WHATSAPP</a>
+            <button type="button" class="btn" style="padding:7px 12px;" onclick="copiarTextoWhatsApp(decodeURIComponent('${encodeURIComponent(msg)}'))">COPIAR MENSAJE</button>
+          </div>
+        </div>`;
+      }
+
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), 4500);
+      fetch(SCRIPT_URL, {
+        method: 'POST',
+        signal: ctrl.signal,
+        body: JSON.stringify({
+          action: 'registrarPedido',
+          codigoFactura,
+          tipoCliente: (DISTRIBUIDOR && !cobrarCliente) ? 'DISTRIBUIDOR' : 'CLIENTE',
+          idDist: DISTRIBUIDOR ? DISTRIBUIDOR.idDist : '',
+          nombreCliente: ENTREGA_CONFIRMADA.nombre,
+          cedula: ENTREGA_CONFIRMADA.cedula,
+          telefono: ENTREGA_CONFIRMADA.telefono,
+          tipoEntrega: ENTREGA_CONFIRMADA.modo,
+          ciudad: ENTREGA_CONFIRMADA.ciudad,
+          direccion: ENTREGA_CONFIRMADA.direccion,
+          cantidadTotal: qtyTotal, subtotal, envio, total,
+          metodoPago: CONFIG.metodoPago,
+          items: detalle
+        })
+      }).catch(err => console.error(err)).finally(() => clearTimeout(timer));
+
+      CARRITO = []; ENTREGA_CONFIRMADA = null; ASUMIO_ENVIO_PRIMER_PEDIDO = false;
+      saveCart(); updateCartBadge();
+      MODO_EDICION_CARRITO = false; syncEditCartBanner();
+      document.getElementById('cartItems').innerHTML = '';
+      document.getElementById('cartSummary').innerHTML = '';
+      document.getElementById('cartAlerts').innerHTML = '';
+      document.getElementById('cartActions').style.display = 'none';
+    }
+
+    async function openModalFacturas() {
+      if (!ADMIN_UNLOCKED) return;
+      openModal('modalFacturas');
+      document.getElementById('facturasMsg').innerHTML = '';
+      document.getElementById('listaFacturas').innerHTML = '<p style="color:#666;">CARGANDO...</p>';
+      try {
+        const res = await fetch(SCRIPT_URL + '?action=listarPedidos', { cache: 'no-store' });
+        const json = await res.json();
+        const pedidos = (json && json.pedidos) || [];
+        if (!pedidos.length) { document.getElementById('listaFacturas').innerHTML = '<p style="color:#666;">SIN FACTURAS.</p>'; return; }
+        document.getElementById('listaFacturas').innerHTML = pedidos.slice(0, 30).map(p => `
+          <div class="fac-row">
+            <div>
+              <strong>${p.codigoFactura}</strong> • ${p.cliente || ''}<br>
+              <small>Estado: ${p.estado} • Descontado: ${p.stockDescontado} • Total: ${formatCOP(p.total)}</small>
+            </div>
+            <div class="dist-actions">
+              ${p.stockDescontado !== 'SI' && p.estado !== 'ANULADO'
+                ? `<button class="btn btn-primary" onclick="confirmarFacturaAdmin('${p.codigoFactura}')">COBRAR</button>
+                   <button class="btn btn-danger" onclick="anularFacturaAdmin('${p.codigoFactura}')">ANULAR</button>`
+                : ''}
+            </div>
+          </div>
+        `).join('');
+      } catch (e) {
+        document.getElementById('listaFacturas').innerHTML = '<div class="alert alert-warning">NO SE PUDIERON CARGAR LAS FACTURAS.</div>';
+      }
+    }
+
+    async function confirmarFacturaAdmin(codigoParam) {
+      const codigo = (codigoParam || document.getElementById('inputCodigoFactura').value || '').trim().toUpperCase();
+      if (!codigo) { mostrarAviso('ESCRIBE UN CÓDIGO DE FACTURA.'); return; }
+      const res = await fetch(SCRIPT_URL, { method: 'POST', body: JSON.stringify({ action: 'confirmarPagoPedido', codigoFactura: codigo }) });
+      const json = await res.json();
+      const box = document.getElementById('facturasMsg');
+      if (json && json.ok) {
+        box.innerHTML = `<div class="alert alert-success">✅ ${codigo} PAGADA Y STOCK DESCONTADO.</div>`;
+        await init();
+        openModalFacturas();
+      } else {
+        box.innerHTML = `<div class="alert alert-warning">⚠️ ${(json && json.error) || 'NO SE PUDO DESCONTAR'}</div>`;
+      }
+    }
+
+    async function anularFacturaAdmin(codigo) {
+      const ok = await mostrarConfirmar(`¿ANULAR FACTURA ${codigo} SIN DESCONTAR STOCK?`);
+      if (!ok) return;
+      const res = await fetch(SCRIPT_URL, { method: 'POST', body: JSON.stringify({ action: 'anularPedido', codigoFactura: codigo }) });
+      const json = await res.json();
+      if (json && json.ok) openModalFacturas();
+    }
+
+    function fetchJsonp(url, timeoutMs = 9000) {
+      return new Promise((resolve, reject) => {
+        const cbName = 'artesa_cb_' + Date.now() + '_' + Math.floor(Math.random() * 10000);
+        const sep = url.indexOf('?') === -1 ? '?' : '&';
+        const script = document.createElement('script');
+        const timer = setTimeout(() => { cleanup(); reject(new Error('JSONP timeout')); }, timeoutMs);
+        function cleanup() { clearTimeout(timer); if (script.parentNode) script.parentNode.removeChild(script); try { delete window[cbName]; } catch (e) {} }
+        window[cbName] = data => { cleanup(); resolve(data); };
+        script.src = `${url}${sep}callback=${encodeURIComponent(cbName)}`;
+        script.onerror = () => { cleanup(); reject(new Error('JSONP error')); };
+        document.body.appendChild(script);
+      });
+    }
+
+    async function cargarCatalogoRemoto() {
+      try {
+        const res = await fetch(SCRIPT_URL + '?action=getCatalogo', { cache: 'no-store' });
+        const json = await res.json();
+        if (json && json.ok) return json;
+      } catch (e) {}
+      return await fetchJsonp(SCRIPT_URL + '?action=getCatalogo');
+    }
+
+    async function openModalDistribuidoresAdmin() {
+      if (!ADMIN_UNLOCKED) return;
+      document.getElementById('distSearchInput').value = '';
+      document.getElementById('distAdminMsg').innerHTML = '';
+      openModal('modalDistribuidoresAdmin');
+      await recargarDistribuidoresAdmin();
+    }
+
+    async function recargarDistribuidoresAdmin() {
+      try {
+        const res = await fetch(SCRIPT_URL + '?action=listarDistribuidores', { cache: 'no-store' });
+        const json = await res.json();
+        if (json && json.ok) DISTRIBUIDORES_ADMIN = json.distribuidores || [];
+      } catch (e) {}
+      renderDistribuidoresAdmin();
+    }
+
+    function renderDistribuidoresAdmin() {
+      const q = normalizarTexto(document.getElementById('distSearchInput').value);
+      const box = document.getElementById('distAdminList');
+      const list = DISTRIBUIDORES_ADMIN.filter(d => !q || normalizarTexto(`${d.idDist} ${d.nombreNegocio} ${d.nombreContacto || ''} ${d.ciudad} ${d.correo}`).includes(q));
+      box.innerHTML = list.map(d => `
+        <div class="dist-row">
+          <div>
+            <strong>${d.idDist} • ${d.nombreNegocio}</strong><br>
+            <small>${d.ciudad || ''} • Tel: ${d.telefono || ''} • Pedidos: ${d.pedidosRealizados || 0} • ${d.estado || 'ACTIVO'}</small>
+          </div>
+          <div class="dist-actions">
+            <button class="btn" onclick="openEditarDistAdmin('${d.idDist}')">MODIFICAR</button>
+            <button class="btn btn-danger" onclick="eliminarDistAdmin('${d.idDist}')">ELIMINAR</button>
+          </div>
+        </div>
+      `).join('') || '<p>SIN DISTRIBUIDORES.</p>';
+    }
+
+    function openEditarDistAdmin(idDist) {
+      const d = DISTRIBUIDORES_ADMIN.find(x => x.idDist === idDist);
+      if (!d) return;
+      document.getElementById('edDistId').value = d.idDist;
+      document.getElementById('edDistNegocio').value = d.nombreNegocio || '';
+      document.getElementById('edDistCedula').value = soloDigitos(d.cedula || d.nombreContacto || '');
+      document.getElementById('edDistTelefono').value = soloDigitos(d.telefono || '');
+      document.getElementById('edDistCiudad').value = d.ciudad || '';
+      document.getElementById('edDistDireccion').value = d.direccion || '';
+      document.getElementById('edDistPedidos').value = Number(d.pedidosRealizados) || 0;
+      document.getElementById('edDistEstado').value = (d.estado || 'ACTIVO').toUpperCase();
+      openModal('modalEditarDistAdmin');
+    }
+
+    async function handleGuardarDistAdmin(e) {
+      e.preventDefault();
+      const payload = {
+        action: 'editarDistribuidor',
+        idDist: document.getElementById('edDistId').value.trim().toUpperCase(),
+        nombreNegocio: document.getElementById('edDistNegocio').value.trim().toUpperCase(),
+        nombreContacto: soloDigitos(document.getElementById('edDistCedula').value),
+        telefono: soloDigitos(document.getElementById('edDistTelefono').value),
+        ciudad: document.getElementById('edDistCiudad').value.trim().toUpperCase(),
+        direccion: document.getElementById('edDistDireccion').value.trim().toUpperCase(),
+        pedidosRealizados: Number(document.getElementById('edDistPedidos').value) || 0,
+        estado: document.getElementById('edDistEstado').value
+      };
+      const res = await fetch(SCRIPT_URL, { method: 'POST', body: JSON.stringify(payload) });
+      const json = await res.json();
+      if (json && json.ok) {
+        closeModal('modalEditarDistAdmin');
+        document.getElementById('distAdminMsg').innerHTML = `<div class="alert alert-success">✅ ${payload.idDist} ACTUALIZADO.</div>`;
+        await recargarDistribuidoresAdmin();
+      } else {
+        mostrarAviso((json && json.error) || 'NO SE PUDO ACTUALIZAR EL DISTRIBUIDOR.');
+      }
+    }
+
+    async function eliminarDistAdmin(idDist) {
+      const ok = await mostrarConfirmar(`¿ELIMINAR AL DISTRIBUIDOR ${idDist}?`);
+      if (!ok) return;
+      const res = await fetch(SCRIPT_URL, { method: 'POST', body: JSON.stringify({ action: 'eliminarDistribuidor', idDist }) });
+      const json = await res.json();
+      if (json && json.ok) {
+        document.getElementById('distAdminMsg').innerHTML = `<div class="alert alert-success">✅ ${idDist} ELIMINADO.</div>`;
+        await recargarDistribuidoresAdmin();
+      } else {
+        mostrarAviso((json && json.error) || 'NO SE PUDO ELIMINAR EL DISTRIBUIDOR.');
+      }
+    }
+
+    function parsePriceCOP(raw) { const d = String(raw || '').replace(/\D+/g, ''); return d ? Number(d) : 0; }
+    function formatInputCOP(raw) { const n = parsePriceCOP(raw); return n ? n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.') : ''; }
+    function formatCOP(val) { const n = Math.ceil((Number(val) || 0) / 100) * 100; return '$ ' + n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
+    function parseMedidas(s) {
+      const p = String(s || '').toUpperCase().replace(/CM/g, '').split(/[X×*]/).map(x => x.trim()).filter(Boolean);
+      return p.length >= 2 ? { alto: p[0], ancho: p[1], textoAlto: p[0] + ' CM', textoAncho: p[1] + ' CM' } : { alto: '', ancho: '', textoAlto: '—', textoAncho: '—' };
+    }
+
+    document.addEventListener('input', e => {
+      const t = e.target;
+      if (t.classList && t.classList.contains('price-input')) { t.value = formatInputCOP(t.value); return; }
+      if (t.classList && t.classList.contains('numeric-only')) { t.value = soloDigitos(t.value); return; }
+      if (t.closest && t.closest('.no-uppercase')) return;
+      if ((t.tagName === 'INPUT' && (t.type === 'text' || t.type === 'search')) && !t.readOnly) t.value = t.value.toUpperCase();
+    });
+
+    function abrirModalAdminAuth() {
+      const inp = document.getElementById('adminPassInput');
+      const err = document.getElementById('adminAuthError');
+      if (inp) inp.value = '';
+      if (err) err.style.display = 'none';
+      openModal('modalAdminAuth');
+      requestAnimationFrame(() => {
+        if (inp) {
+          inp.focus();
+          inp.select();
+        }
+      });
+    }
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        const layers = ['.modal-overlay.system-layer.open', '.modal-overlay.top-layer.open', '.modal-overlay.open'];
+        for (const selector of layers) {
+          const openModalEl = document.querySelector(selector);
+          if (!openModalEl) continue;
+          e.preventDefault();
+          if (openModalEl.id === 'modalConfirmar') resolverConfirmar(false);
+          else if (openModalEl.id === 'modalAviso') cerrarAviso();
+          else openModalEl.classList.remove('open');
+          return;
+        }
+      }
+      if (e.altKey && !e.ctrlKey && !e.metaKey && String(e.key || '').toLowerCase() === 'a') {
+        e.preventDefault();
+        if (ADMIN_UNLOCKED) syncAdminUI();
+        else abrirModalAdminAuth();
+      }
+    });
+
+    function syncAdminUI() { document.body.classList.toggle('admin-mode', ADMIN_UNLOCKED); document.getElementById('adminBar').classList.toggle('active', ADMIN_UNLOCKED); }
+    function handleAdminAuth(e) {
+      e.preventDefault();
+      const inp = document.getElementById('adminPassInput');
+      const pass = (inp ? inp.value : '').trim();
+      if (pass === ADMIN_PASS) {
+        ADMIN_UNLOCKED = true;
+        sessionStorage.setItem('artesa_admin_auth', '1');
+        document.getElementById('adminAuthError').style.display = 'none';
+        closeModal('modalAdminAuth');
+        syncAdminUI();
+      } else {
+        document.getElementById('adminAuthError').style.display = 'block';
+        if (inp) {
+          inp.focus();
+          inp.select();
+        }
+      }
+    }
+    function cerrarSesionAdmin() { ADMIN_UNLOCKED = false; sessionStorage.removeItem('artesa_admin_auth'); syncAdminUI(); }
+
+    function updateHeaderUI() {
+      const actions = document.getElementById('headerActions'), banner = document.getElementById('topBanner');
+      if (DISTRIBUIDOR) { banner.style.display = 'none'; actions.innerHTML = `<span class="badge-dist">👤 ${DISTRIBUIDOR.nombreNegocio}</span><button class="btn" onclick="logoutDist()">SALIR</button>`; }
+      else { banner.style.display = 'flex'; actions.innerHTML = `<button class="btn" onclick="openModal('modalDist')">DISTRIBUIDOR</button>`; }
+    }
+    function logoutDist() { DISTRIBUIDOR = null; ENTREGA_CONFIRMADA = null; ASUMIO_ENVIO_PRIMER_PEDIDO = false; localStorage.removeItem('artesa_dist'); updateHeaderUI(); renderProductos(); }
+    function switchDistTab(tab) {
+      const isL = tab === 'login';
+      document.getElementById('formLogin').style.display = isL ? 'block' : 'none';
+      document.getElementById('formReg').style.display = isL ? 'none' : 'block';
+    }
+    function prepararRegistroClave(e) {
+      e.preventDefault();
+      REGISTRO_PENDIENTE = {
+        action: 'registrarDistribuidor',
+        nombreNegocio: document.getElementById('regNegocio').value.trim(),
+        nombreContacto: document.getElementById('regCedula').value.trim(),
+        telefono: soloDigitos(document.getElementById('regTelefono').value),
+        ciudad: document.getElementById('regCiudad').value.trim(),
+        direccion: document.getElementById('regDireccion').value.trim(),
+        correo: document.getElementById('regCorreo').value.trim()
+      };
+      openModal('modalPasswordRegistro');
+    }
+    async function confirmarRegistroConClave(e) {
+      e.preventDefault();
+      const c1 = document.getElementById('regClave1').value, c2 = document.getElementById('regClave2').value;
+      if (c1 !== c2) { document.getElementById('regClaveError').style.display = 'block'; return; }
+      const res = await fetch(SCRIPT_URL, { method: 'POST', body: JSON.stringify(Object.assign({}, REGISTRO_PENDIENTE, { clave: c1 })) });
+      const json = await res.json();
+      if (!json.ok) { mostrarAviso(json.error || 'NO SE PUDO CREAR.'); return; }
+      DISTRIBUIDOR = json.distribuidor; ASUMIO_ENVIO_PRIMER_PEDIDO = false; localStorage.setItem('artesa_dist', JSON.stringify(DISTRIBUIDOR));
+      updateHeaderUI(); renderProductos(); closeModal('modalPasswordRegistro'); closeModal('modalDist');
+    }
+    async function handleLogin(e) {
+      e.preventDefault();
+      const res = await fetch(SCRIPT_URL, { method: 'POST', body: JSON.stringify({ action: 'loginDistribuidor', correo: document.getElementById('loginCorreo').value.trim(), clave: document.getElementById('loginClave').value }) });
+      const json = await res.json();
+      if (!json.ok) { mostrarAviso(json.error || 'CREDENCIALES INVÁLIDAS.'); return; }
+      DISTRIBUIDOR = json.distribuidor; ASUMIO_ENVIO_PRIMER_PEDIDO = false; localStorage.setItem('artesa_dist', JSON.stringify(DISTRIBUIDOR));
+      updateHeaderUI(); renderProductos(); closeModal('modalDist');
+    }
+
+    function renderCategorias() {
+      const cats = ['TODAS', ...new Set(PRODUCTOS.map(p => p.categoria).filter(Boolean))];
+      document.getElementById('catButtons').innerHTML = cats.map(c => `<button class="cat-btn ${c === CATEGORIA_ACTIVA ? 'active' : ''}" onclick="setCat('${c}')">${c}</button>`).join('');
+    }
+    function setCat(c) { CATEGORIA_ACTIVA = c; renderCategorias(); renderProductos(); }
+    function toggleCardPaper(prodId, papel) {
+      const cb = document.getElementById(`cb-${prodId}-${papel}`), inp = document.getElementById(`qty-${prodId}-${papel}`);
+      if (!cb || !inp) return;
+      inp.classList.toggle('active', cb.checked);
+      if (cb.checked && !(Number(inp.value) > 0)) inp.value = '1';
+    }
+    function renderProductos() {
+      const q = document.getElementById('searchInput').value.trim().toUpperCase();
+      const sortMode = (document.getElementById('sortSelect') || {}).value || 'RECIENTES';
+      const grid = document.getElementById('productGrid');
+      const recientesBase = ordenarProductos(PRODUCTOS, 'RECIENTES');
+      const nuevosIds = new Set(recientesBase.slice(0, 6).map(p => p.id));
+      const filtrados = PRODUCTOS.filter(p => (CATEGORIA_ACTIVA === 'TODAS' || p.categoria === CATEGORIA_ACTIVA) && (!q || p.nombre.includes(q) || p.id.includes(q)));
+      const list = ordenarProductos(filtrados, sortMode);
+      grid.innerHTML = list.map(p => {
+        const precio = DISTRIBUIDOR ? p.precioDistribuidor : p.precioCliente;
+        const dim = parseMedidas(p.medidas);
+        const papeles = p.papelesFondo || ['BLANCO'];
+        const map = p.stockPorPapel || {};
+        const stock = papeles.reduce((a, pp) => a + (Number(map[pp]) || 0), 0) || (Number(p.stockDisponible) || 0);
+        const img = p.urlImagen || 'https://placehold.co/600x600/ffffff/111111?text=ARTESA_NIA';
+        const esNuevo = sortMode === 'RECIENTES' && nuevosIds.has(p.id);
+        return `<div class="card">
+          <div class="dim-stage"><div class="dim-top-row"><div class="cota-alto"><span class="line-v"></span><span class="val-v">${dim.textoAlto}</span><span class="line-v"></span></div><div class="card-img-wrap" onclick="openLightbox('${p.id}')">${esNuevo ? '<span class="new-badge">NUEVO</span>' : ''}<img src="${img}" alt="${p.nombre}" loading="lazy" decoding="async" /></div></div><div class="cota-ancho"><span class="line-h"></span><span>${dim.textoAncho}</span><span class="line-h"></span></div></div>
+          <div class="card-body">
+            <div class="card-meta-row"><span>${p.categoria || 'GENERAL'}</span><span>${p.id}</span></div>
+            <div class="card-title">${p.nombre}</div>
+            <div><span class="stock-pill ${stock === 0 ? 'out' : (stock <= 5 ? 'low' : '')}">${stock === 0 ? 'AGOTADO' : 'DISPONIBLES: ' + stock}</span></div>
+            <div class="card-papers">${papeles.map(pp => `<div class="card-paper-item"><label class="card-paper-check"><input type="checkbox" id="cb-${p.id}-${pp}" ${(Number(map[pp]) || 0) <= 0 ? 'disabled' : ''} onchange="toggleCardPaper('${p.id}','${pp}')" /><span>${pp} (${Number(map[pp]) || 0})</span></label><input type="number" min="0" max="${Number(map[pp]) || 0}" value="0" class="card-paper-qty" id="qty-${p.id}-${pp}" /></div>`).join('')}</div>
+            <div class="card-price">${formatCOP(precio)}<small>${DISTRIBUIDOR ? 'PRECIO DISTRIBUIDOR' : 'PRECIO CLIENTE'}</small></div>
+            <button class="card-add" ${stock === 0 ? 'disabled' : ''} onclick="addSelectedPapersToCart('${p.id}')">${stock === 0 ? 'SIN INVENTARIO' : 'AGREGAR AL CARRITO'}</button>
+            <div class="admin-card-actions"><button class="card-edit" onclick="openEditarCalcomania('${p.id}')">EDITAR</button><button class="card-del" onclick="anularProducto('${p.id}')">ANULAR</button></div>
+          </div>
+        </div>`;
+      }).join('');
+    }
+    function addSelectedPapersToCart(id) {
+      const prod = PRODUCTOS.find(p => p.id === id);
+      if (!prod) return;
+      const papeles = prod.papelesFondo || ['BLANCO'];
+      const map = prod.stockPorPapel || {};
+      let added = 0;
+      const avisosStock = [];
+      papeles.forEach(pp => {
+        const cb = document.getElementById(`cb-${id}-${pp}`), inp = document.getElementById(`qty-${id}-${pp}`);
+        if (!cb || !cb.checked) return;
+        const maxStock = obtenerStockDisponibleItem(prod, pp);
+        const solicitada = Math.max(0, Number(inp.value) || 0);
+        if (solicitada <= 0) return;
+        const key = `${id}__${pp}`;
+        const ex = CARRITO.find(c => c.key === key);
+        const actualEnCarrito = ex ? ex.qty : 0;
+        const totalDeseado = actualEnCarrito + solicitada;
+
+        if (maxStock <= 0) {
+          avisosStock.push(`${prod.id} (${pp}): sin inventario disponible.`);
+          return;
+        }
+        if (totalDeseado > maxStock) {
+          const disponibleRestante = Math.max(0, maxStock - actualEnCarrito);
+          if (disponibleRestante > 0) {
+            if (ex) ex.qty = maxStock;
+            else CARRITO.push({ key, id, papel: pp, qty: disponibleRestante });
+            added++;
+          }
+          avisosStock.push(`${prod.id} (${pp}): solo hay ${maxStock} en inventario${actualEnCarrito ? ` (ya tienes ${actualEnCarrito} en el carrito)` : ''}.`);
+          cb.checked = false;
+          if (inp) { inp.value = '0'; inp.classList.remove('active'); }
+          return;
+        }
+
+        if (ex) ex.qty = totalDeseado;
+        else CARRITO.push({ key, id, papel: pp, qty: solicitada });
+        added++;
+        cb.checked = false;
+        if (inp) { inp.value = '0'; inp.classList.remove('active'); }
+      });
+      if (avisosStock.length) {
+        mostrarAviso(`NO HAY SUFICIENTE STOCK:\n${avisosStock.join('\n')}`, 'warning', 'STOCK INSUFICIENTE');
+      } else if (!added) {
+        mostrarAviso('CHULEA UN PAPEL Y CANTIDAD.');
+        return;
+      }
+      if (added > 0) {
+        ASUMIO_ENVIO_PRIMER_PEDIDO = false;
+        saveCart(); updateCartBadge(); syncEditCartBanner();
+      }
+    }
+    function changeQty(key, delta) {
+      const it = CARRITO.find(c => c.key === key);
+      if (!it) return;
+      const p = PRODUCTOS.find(x => x.id === it.id);
+      const maxStock = obtenerStockDisponibleItem(p, it.papel);
+      const siguiente = it.qty + delta;
+      if (delta > 0 && maxStock > 0 && siguiente > maxStock) {
+        mostrarAviso(`NO HAY SUFICIENTE STOCK DE ${it.id} (${it.papel || 'BLANCO'}). Máximo disponible: ${maxStock}.`, 'warning', 'STOCK INSUFICIENTE');
+        return;
+      }
+      it.qty = siguiente;
+      if (it.qty <= 0) CARRITO = CARRITO.filter(c => c.key !== key);
+      ASUMIO_ENVIO_PRIMER_PEDIDO = false;
+      saveCart(); updateCartBadge(); renderCart();
+    }
+    function setQtyManual(key, rawVal) {
+      const it = CARRITO.find(c => c.key === key);
+      if (!it) return;
+      const p = PRODUCTOS.find(x => x.id === it.id);
+      const maxStock = obtenerStockDisponibleItem(p, it.papel);
+      const parsed = Math.floor(Number(rawVal) || 0);
+      if (parsed <= 0) {
+        CARRITO = CARRITO.filter(c => c.key !== key);
+      } else if (maxStock > 0 && parsed > maxStock) {
+        it.qty = maxStock;
+        mostrarAviso(`NO HAY SUFICIENTE STOCK DE ${it.id} (${it.papel || 'BLANCO'}). Se ajustó al máximo disponible: ${maxStock}.`, 'warning', 'STOCK INSUFICIENTE');
+      } else {
+        it.qty = parsed;
+      }
+      ASUMIO_ENVIO_PRIMER_PEDIDO = false;
+      saveCart(); updateCartBadge(); renderCart();
+    }
+    function removeCartItem(key) { CARRITO = CARRITO.filter(c => c.key !== key); ASUMIO_ENVIO_PRIMER_PEDIDO = false; saveCart(); updateCartBadge(); renderCart(); }
+    function saveCart() { localStorage.setItem('artesa_carrito', JSON.stringify(CARRITO)); }
+    function updateCartBadge() { document.getElementById('cartCount').textContent = CARRITO.reduce((a, b) => a + b.qty, 0); }
+    function openLightbox(id) { const p = PRODUCTOS.find(x => x.id === id); if (!p) return; document.getElementById('lbTitle').textContent = `${p.id} • ${p.nombre}`; document.getElementById('lbImg').src = p.urlImagen || ''; openModal('modalLightbox'); }
+    function syncPaperStockInputs() { ['BLANCO', 'HOLOGRAFICO', 'REFLECTIVO'].forEach(pp => { const cb = document.querySelector(`input[name="admPapel"][value="${pp}"]`); document.getElementById('rowStock' + pp).classList.toggle('active', Boolean(cb && cb.checked)); }); }
+    function syncAdmPreviewFromUrl() {
+      const url = document.getElementById('admUrl').value.trim();
+      const box = document.getElementById('admImgPreviewBox');
+      const img = document.getElementById('admImgPreview');
+      const meta = document.getElementById('admImgMeta');
+      const lbl = document.getElementById('lblAdmImagen');
+      if (url) {
+        img.src = url;
+        box.classList.add('active');
+        meta.textContent = 'IMAGEN ACTUAL REGISTRADA';
+        lbl.textContent = 'CAMBIAR IMAGEN (JPG COMPRIMIDO)';
+      } else {
+        img.src = '';
+        box.classList.remove('active');
+        meta.textContent = '';
+        lbl.textContent = 'SUBIR FOTO (SE COMPRIME A JPG)';
+      }
+    }
+    async function comprimirImagenAJpg(file, maxSide = 1200, quality = 0.8) {
+      const dataUrl = await new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(String(reader.result || ''));
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+      const img = await new Promise((resolve, reject) => {
+        const el = new Image();
+        el.onload = () => resolve(el);
+        el.onerror = reject;
+        el.src = dataUrl;
+      });
+      let width = img.naturalWidth || img.width;
+      let height = img.naturalHeight || img.height;
+      if (width > maxSide || height > maxSide) {
+        if (width >= height) { height = Math.round((height * maxSide) / width); width = maxSide; }
+        else { width = Math.round((width * maxSide) / height); height = maxSide; }
+      }
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.max(1, width);
+      canvas.height = Math.max(1, height);
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+      const jpgDataUrl = canvas.toDataURL('image/jpeg', quality);
+      const base64 = jpgDataUrl.split(',')[1] || '';
+      const approxBytes = Math.round((base64.length * 3) / 4);
+      const baseName = String(file.name || 'CALCA').replace(/\.[a-z0-9]+$/i, '');
+      return { dataUrl: jpgDataUrl, base64, mime: 'image/jpeg', nombre: `${baseName}.jpg`, width: canvas.width, height: canvas.height, kb: Math.max(1, Math.round(approxBytes / 1024)) };
+    }
+    async function handleAdmFileChange() {
+      const file = document.getElementById('admFile').files[0];
+      if (!file) return;
+      const comp = await comprimirImagenAJpg(file);
+      document.getElementById('admImgPreview').src = comp.dataUrl;
+      document.getElementById('admImgPreviewBox').classList.add('active');
+      document.getElementById('admImgMeta').textContent = `JPG ${comp.width}x${comp.height} • ~${comp.kb} KB`;
+      document.getElementById('lblAdmImagen').textContent = 'CAMBIAR IMAGEN (JPG COMPRIMIDO)';
+    }
+    function openAgregarCalcomania() {
+      if (!ADMIN_UNLOCKED) return;
+      EDITANDO_ID = null;
+      document.getElementById('admTitle').textContent = 'AGREGAR CALCOMANÍA';
+      document.getElementById('formAdmin').reset();
+      document.getElementById('admCodigo').value = PROXIMO_CODIGO;
+      ['BLANCO', 'HOLOGRAFICO', 'REFLECTIVO'].forEach(pp => { document.getElementById('stock' + pp).value = '0'; });
+      document.querySelector('input[name="admPapel"][value="BLANCO"]').checked = true;
+      syncPaperStockInputs();
+      syncAdmPreviewFromUrl();
+      openModal('modalAdmin');
+    }
+    function openEditarCalcomania(id) {
+      const p = PRODUCTOS.find(x => x.id === id);
+      if (!p) return;
+      EDITANDO_ID = p.id;
+      document.getElementById('admTitle').textContent = `EDITAR ${p.id}`;
+      document.getElementById('formAdmin').reset();
+      document.getElementById('admCodigo').value = p.id;
+      document.getElementById('admNombre').value = p.nombre || '';
+      document.getElementById('admCategoria').value = p.categoria || '';
+      document.getElementById('admPrecioCli').value = formatInputCOP(p.precioCliente);
+      document.getElementById('admPrecioDist').value = formatInputCOP(p.precioDistribuidor);
+      const dim = parseMedidas(p.medidas);
+      document.getElementById('admAlto').value = dim.alto;
+      document.getElementById('admAncho').value = dim.ancho;
+      document.getElementById('admUrl').value = p.urlImagen || '';
+      const papeles = Array.isArray(p.papelesFondo) && p.papelesFondo.length ? p.papelesFondo : ['BLANCO'];
+      const map = p.stockPorPapel || {};
+      ['BLANCO', 'HOLOGRAFICO', 'REFLECTIVO'].forEach(pp => {
+        const cb = document.querySelector(`input[name="admPapel"][value="${pp}"]`);
+        const tieneStock = (Number(map[pp]) || 0) > 0;
+        if (cb) cb.checked = papeles.includes(pp) || tieneStock;
+        document.getElementById('stock' + pp).value = Number(map[pp]) || 0;
+      });
+      syncPaperStockInputs();
+      syncAdmPreviewFromUrl();
+      openModal('modalAdmin');
+    }
+    async function handleGuardarProducto(e) {
+      e.preventDefault();
+      const papelesFondo = Array.from(document.querySelectorAll('input[name="admPapel"]:checked')).map(c => c.value);
+      const stockPorPapel = { BLANCO: Number(document.getElementById('stockBLANCO').value) || 0, HOLOGRAFICO: Number(document.getElementById('stockHOLOGRAFICO').value) || 0, REFLECTIVO: Number(document.getElementById('stockREFLECTIVO').value) || 0 };
+      const prodActual = EDITANDO_ID ? PRODUCTOS.find(x => x.id === EDITANDO_ID) : null;
+      const payload = {
+        action: EDITANDO_ID ? 'editarProducto' : 'agregarProducto',
+        id: EDITANDO_ID || document.getElementById('admCodigo').value.trim().toUpperCase(),
+        nombre: document.getElementById('admNombre').value.trim().toUpperCase(),
+        categoria: document.getElementById('admCategoria').value.trim().toUpperCase(),
+        precioCliente: parsePriceCOP(document.getElementById('admPrecioCli').value),
+        precioDistribuidor: parsePriceCOP(document.getElementById('admPrecioDist').value),
+        medidas: `${document.getElementById('admAlto').value}X${document.getElementById('admAncho').value} CM`,
+        papelesFondo: papelesFondo.length ? papelesFondo : ['BLANCO'],
+        stockPorPapel,
+        stockDisponible: stockPorPapel.BLANCO + stockPorPapel.HOLOGRAFICO + stockPorPapel.REFLECTIVO,
+        descripcion: prodActual ? (prodActual.descripcion || '') : '',
+        urlImagen: document.getElementById('admUrl').value.trim()
+      };
+      const file = document.getElementById('admFile').files[0];
+      if (file) {
+        const up = await comprimirImagenAJpg(file);
+        payload.imagenBase64 = up.base64;
+        payload.imagenMime = up.mime;
+        payload.imagenNombre = `${payload.id}_${up.nombre}`;
+      }
+      const btn = document.getElementById('btnGuardarProd');
+      btn.disabled = true;
+      try {
+        const res = await fetch(SCRIPT_URL, { method: 'POST', body: JSON.stringify(payload) });
+        const json = await res.json();
+        if (json && json.ok) {
+          await init();
+          closeModal('modalAdmin');
+          if (json.driveWarning) mostrarAviso(`PRODUCTO GUARDADO, PERO DRIVE REPORTÓ: ${json.driveWarning}`);
+        } else {
+          mostrarAviso((json && json.error) || 'NO SE PUDO GUARDAR EL PRODUCTO.');
+        }
+      } finally { btn.disabled = false; }
+    }
+    async function anularProducto(id) {
+      const ok = await mostrarConfirmar(`¿ANULAR ${id}?`); if (!ok) return;
+      const res = await fetch(SCRIPT_URL, { method: 'POST', body: JSON.stringify({ action: 'anularProducto', id, motivo: 'ANULADO POR ADMIN' }) });
+      const json = await res.json(); if (json && json.ok) await init();
+    }
+    async function openModalAnulados() { openModal('modalAnulados'); const res = await fetch(SCRIPT_URL + '?action=listarAnulados'); const json = await res.json(); document.getElementById('anuladosList').innerHTML = (json.anulados || []).map(a => `<div class="anul-item"><div><strong>${a.codigo}</strong> • ${a.motivo || ''}</div></div>`).join('') || '<p>SIN ANULADOS.</p>'; }
+    function openModal(id) { document.getElementById(id).classList.add('open'); }
+    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+    async function init() {
+      syncAdminUI(); updateHeaderUI(); updateCartBadge(); syncEditCartBanner();
+      applyBrandLogo(CONFIG.logoUrl);
+      const cache = normalizarCatalogoRecientes(JSON.parse(localStorage.getItem('artesa_prod_cache') || '[]'));
+      try {
+        const json = await cargarCatalogoRemoto();
+        if (json && json.ok) {
+          const activos = (json.productos || []).filter(p => !p.estado || p.estado === 'ACTIVO');
+          PRODUCTOS = normalizarCatalogoRecientes(activos);
+          CONFIG = Object.assign(CONFIG, json.config || {});
+          const logoRemoto = (json.config && (json.config.logoUrl || json.config.logo)) || json.logoUrl || CONFIG.logoUrl;
+          applyBrandLogo(logoRemoto);
+          if (json.proximoCodigo) PROXIMO_CODIGO = json.proximoCodigo;
+          localStorage.setItem('artesa_prod_cache', JSON.stringify(PRODUCTOS));
+        } else { PRODUCTOS = cache; }
+      } catch (e) { PRODUCTOS = cache; }
+      renderCategorias(); renderProductos();
+    }
+    init();
+  </script>
+</body>
+</html>
